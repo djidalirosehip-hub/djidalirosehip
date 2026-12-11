@@ -22,9 +22,13 @@
 <meta name="twitter:description" content="Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar.">
 <meta name="twitter:image" content="https://djidalirosehip.uz/assets/og.jpg">
 <meta name="theme-color" content="#56612E">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <style>
 @font-face {
   font-family: 'Bodoni Moda';
@@ -768,7 +772,25 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   .plog>a:nth-child(5) img{max-height:32px !important}
   .plog>a:nth-child(6) img{max-height:40px !important}
 }
+
+/* ===== ПРОДУКЦИЯ: фото всегда 4:3, кадр не зависит от длины текста ===== */
+.prow{align-items:start}
+.prow-img{aspect-ratio:4/3 !important;align-self:start}
+.prow-img img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+@media (max-width:760px){.prow-img{aspect-ratio:4/3 !important}}
+
+/* ===== О КОМПАНИИ: горизонтальный кадр вместо вытянутого вертикального ===== */
+@media (min-width:1081px){.about{grid-template-columns:1.08fr .92fr}}
+.about-media img{aspect-ratio:4/3 !important;max-height:none !important;object-position:50% 40% !important}
+
+/* ===== О КОМПАНИИ: жёстко горизонтальный кадр ===== */
+.about{align-items:center}
+.about-media{align-self:start !important;height:auto !important}
+.about-media img{display:block !important;width:100% !important;height:auto !important;
+  aspect-ratio:4/3 !important;max-height:none !important;object-fit:cover !important;object-position:50% 42% !important}
+@media (max-width:1080px){.about-media img{aspect-ratio:4/3 !important}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "DJIDALI", "url": "https://djidalirosehip.uz/", "logo": "https://djidalirosehip.uz/icon-512.png", "image": "https://djidalirosehip.uz/assets/og.jpg", "description": "Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. O‘zbekistonda ishlab chiqariladi.", "address": {"@type": "PostalAddress", "addressLocality": "Toshkent", "streetAddress": "Yakkato‘l ko‘chasi, 18", "addressCountry": "UZ"}, "telephone": "+998931118393", "email": "djidalirosehip@gmail.com", "sameAs": ["https://t.me/djidaliuz", "https://www.instagram.com/djidali.uz/"]}</script>
 </head>
 <body>
 <header class="hdr">
@@ -831,7 +853,6 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
       </div>
       <figure class="hero-media">
         <img src="assets/hero.jpg" alt="Na’matak" width="1800" height="1250" decoding="async" fetchpriority="high">
-        <span class="tag" data-i18n="img.sample">Namuna fotosurat · Unsplash</span>
       </figure>
     </div>
   </div>
@@ -876,7 +897,6 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
     <div class="about">
       <figure class="about-media rv">
         <img src="assets/about.jpg" alt="Na’matak" width="550" height="910" decoding="async" loading="lazy">
-        <figcaption data-i18n="img.sample">Namuna fotosurat · Unsplash</figcaption>
       </figure>
       <div class="about-body">
         <span class="lbl"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
@@ -1226,7 +1246,7 @@ var T = {
 "hero.b2": "Telegram",
 "hero.n1": "Toshkent, Yashnobod",
 "hero.n2": "Made in Uzbekistan",
-"img.sample": "Namuna fotosurat · Unsplash",
+
 "strip.1": "<b>«Dalvarzin»</b> — xomashyo manbasi",
 "strip.2": "<b>Uch</b> toifa mahsulot",
 "strip.3": "<b>Eksportga</b> tayyor partiyalar",
@@ -1306,7 +1326,7 @@ var T = {
 "hero.b2": "Telegram",
 "hero.n1": "Ташкент, Яшнабад",
 "hero.n2": "Made in Uzbekistan",
-"img.sample": "Фото-образец · Unsplash",
+
 "strip.1": "<b>«Дальварзин»</b> — источник сырья",
 "strip.2": "<b>Три</b> категории продукции",
 "strip.3": "<b>Партии</b>, готовые к экспорту",
@@ -1386,7 +1406,7 @@ var T = {
 "hero.b2": "Telegram",
 "hero.n1": "Tashkent, Yashnabad",
 "hero.n2": "Made in Uzbekistan",
-"img.sample": "Sample photo · Unsplash",
+
 "strip.1": "<b>Dalvarzin</b> — raw material source",
 "strip.2": "<b>Three</b> product categories",
 "strip.3": "<b>Export</b>-ready batches",
