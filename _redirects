@@ -1,0 +1,8 @@
+# Netlify — редиректы на канонический домен.
+# Домен-источник должен быть добавлен в проекте (Custom domain),
+# иначе правило не сработает.
+https://www.djidalirosehip.uz/*   https://djidalirosehip.uz/:splat  301
+https://djidalishipovnik.uz/*    https://djidalirosehip.uz/:splat  301
+https://www.djidalishipovnik.uz/* https://djidalirosehip.uz/:splat 301
+https://djidalinamatak.uz/*      https://djidalirosehip.uz/:splat  301
+https://www.djidalinamatak.uz/*  https://djidalirosehip.uz/:splat  301

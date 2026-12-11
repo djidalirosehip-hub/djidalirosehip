@@ -99,8 +99,9 @@
   --muted:#5C5448;
   --olive:#56612E;
   --wine:#651D20;
-  --line:rgba(28,26,22,.2);
-  --line-soft:rgba(28,26,22,.1);
+  --line:rgba(28,26,22,.34);
+  --line-soft:rgba(28,26,22,.18);
+  --bw:1.5px;              /* единая толщина контура */
 
   --brand:#56612E;          /* хэдер, акценты  */
   --brand-d:#414A22;
@@ -133,7 +134,7 @@ ul{padding:0;list-style:none}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
 
 /* ===== ТРИ РАЗМЕРА ===== */
-.h1,.h2,.h3{font-family:'Bodoni Moda','Playfair Display',Georgia,serif;font-weight:400;font-size:var(--s-head);line-height:1.08;letter-spacing:-.012em}
+.h1,.h2,.h3{font-family:'Bodoni Moda','Playfair Display',Georgia,serif;font-weight:500;font-size:var(--s-head);line-height:1.1;letter-spacing:-.004em;font-optical-sizing:auto;text-rendering:optimizeLegibility}
 .h1{color:var(--h1)}
 .h2{color:var(--h2)}
 .h3{color:var(--h1)}
@@ -192,7 +193,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .burger.on span:nth-child(2){top:20px;transform:rotate(-45deg)}
 
 /* ===== HERO ===== */
-.hero{border-bottom:1px solid var(--line);position:relative}
+.hero{position:relative}
 .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;min-height:min(660px,calc(100svh - 72px))}
 .hero-copy{padding:64px 52px 56px 0;display:flex;flex-direction:column;justify-content:center}
 .hero h1{margin-top:20px;max-width:14ch;text-wrap:balance}
@@ -202,23 +203,23 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .hero-meta div{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:var(--s-body)}
 .hero-meta svg{width:14px;height:14px;stroke:var(--brand);fill:none;stroke-width:1.15;flex:none;opacity:.7}
 .hero-media{position:relative;overflow:hidden;border-left:1px solid var(--line)}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:52% 48%}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .hero-media .tag{
   position:absolute;left:0;bottom:0;background:var(--cream);border-top:1px solid var(--ink);border-right:1px solid var(--ink);
   padding:10px 16px;font-size:var(--s-label);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
 }
 
 /* полоса фактов с иконками */
-.facts{border-bottom:1px solid var(--line)}
+.facts{}
 .facts-in{display:grid;grid-template-columns:repeat(3,1fr)}
 .facts-in>div{display:flex;align-items:center;gap:11px;padding:20px 24px 20px 0;font-size:var(--s-body);color:var(--muted)}
-.facts-in>div+div{border-left:1px solid var(--line);padding-left:24px}
+.facts-in>div+div{padding-left:24px}
 .facts-in svg{width:19px;height:19px;stroke:var(--brand);fill:none;stroke-width:1.05;flex:none;opacity:.65}
 .facts-in b{color:var(--ink);font-weight:500}
 
 /* ===== СЕКЦИИ ===== */
 .sec{padding:84px 0}
-.sec+.sec{border-top:1px solid var(--line)}
+.sec+.sec{border-top:0}
 .sec-alt{background:var(--cream-2)}
 .sec-head{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:end;margin-bottom:46px}
 .sec-head .h2{margin-top:16px;max-width:22ch}
@@ -226,8 +227,8 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 
 /* about */
 .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
-.about-media{position:relative;border:1px solid var(--line)}
-.about-media img{width:100%;aspect-ratio:1/1.06;object-fit:cover;object-position:50% 35%;filter:saturate(.88) contrast(1.02)}
+.about-media{position:relative;border:var(--bw) solid var(--line)}
+.about-media img{width:100%;aspect-ratio:1/1.06;object-fit:cover;object-position:50% 42%;filter:saturate(.88) contrast(1.02)}
 .about-media figcaption{position:absolute;left:0;bottom:0;background:var(--cream);border-top:1px solid var(--ink);border-right:1px solid var(--ink);padding:9px 14px;font-size:var(--s-label);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .about-body .h2{margin-top:16px;max-width:18ch}
 .about-body p{margin-top:18px;color:var(--muted);max-width:50ch}
@@ -237,7 +238,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .mini-list svg{width:14px;height:14px;stroke:var(--brand);fill:none;stroke-width:1.35;flex:none;margin-top:4px;opacity:.7}
 .badge-src{
   display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:11px 16px;
-  border:1px solid var(--wine);color:var(--wine);
+  border:var(--bw) solid var(--wine);color:var(--wine);
   font-size:var(--s-label);letter-spacing:.12em;text-transform:uppercase;
 }
 .badge-src svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.2;opacity:.8}
@@ -245,11 +246,11 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 /* продукты — редакционные строки */
 .prow{
   display:grid;grid-template-columns:340px 1fr;gap:0;
-  border:1px solid var(--ink);background:var(--cream);
+  border:var(--bw) solid var(--line);background:var(--cream);
 }
 .prow+.prow{margin-top:18px}
-.prow-img{position:relative;overflow:hidden;border-right:1px solid var(--ink);aspect-ratio:4/3}
-.prow-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.prow-img{position:relative;overflow:hidden;aspect-ratio:4/3}
+.prow-img img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .5s}
 .prow:hover .prow-img img{transform:scale(1.03)}
 .prow-b{padding:26px 32px;display:grid;grid-template-columns:1fr auto;gap:16px 24px;align-items:center}
 .prow-b .head{display:flex;align-items:center;gap:12px}
@@ -269,7 +270,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 /* манифест-полоса */
 .band{background:var(--sand);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .band-in{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding-top:46px;padding-bottom:46px}
-.band p{font-family:'Bodoni Moda','Playfair Display',serif;font-size:var(--s-head);line-height:1.14;color:var(--wine);max-width:26ch}
+.band p{font-family:'Bodoni Moda','Playfair Display',serif;font-weight:500;font-size:var(--s-head);line-height:1.16;color:var(--wine);max-width:26ch;letter-spacing:-.004em}
 .band-ic{display:flex;gap:24px;align-items:center;color:var(--wine);opacity:.55}
 .band-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1}
 
@@ -287,7 +288,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 
 /* где купить */
 .shops{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.shop{border:1px solid var(--ink);padding:24px;display:flex;flex-direction:column;gap:10px;transition:background .2s,color .2s,border-color .2s}
+.shop{border:var(--bw) solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px;transition:background .2s,color .2s,border-color .2s}
 .shop:hover{background:var(--brand);border-color:var(--brand);color:var(--cream)}
 .shop:hover .muted{color:rgba(244,237,224,.85)}
 .shop:hover .go{border-color:var(--cream);color:var(--cream)}
@@ -300,20 +301,20 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 /* контакты */
 .contacts{display:grid;grid-template-columns:.92fr 1.08fr;gap:48px;align-items:start}
 .c-list{display:grid}
-.c-row{display:grid;grid-template-columns:26px 118px 1fr;gap:14px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
-.c-row:last-child{border-bottom:1px solid var(--line)}
+.c-row{display:grid;grid-template-columns:26px 118px 1fr;gap:14px;align-items:center;padding:18px 0}
+
 .c-row>svg{width:15px;height:15px;stroke:var(--brand);fill:none;stroke-width:1.15;opacity:.65}
 .c-row dt{font-size:var(--s-label);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.c-row dd a{border-bottom:1px solid var(--line-soft)}
-.c-row dd a:hover{border-color:var(--ink)}
+.c-row dd a{border-bottom:1px solid transparent}
+.c-row dd a:hover{border-color:var(--brand)}
 .tbd{color:var(--muted);border:1px dashed var(--line);padding:1px 9px;display:inline-block;font-size:var(--s-body)}
 .hrs{display:grid;gap:1px}
 .hrs b{font-weight:500;color:var(--ink)}
 .socials{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
-.socials a{width:40px;height:40px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;transition:background .18s,color .18s,border-color .18s}
+.socials a{width:40px;height:40px;border:var(--bw) solid var(--line);display:flex;align-items:center;justify-content:center;transition:background .18s,color .18s,border-color .18s}
 .socials a:hover{background:var(--brand);border-color:var(--brand);color:var(--cream)}
 .socials svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.25}
-.map{border:1px solid var(--ink);background:var(--cream-2)}
+.map{border:var(--bw) solid var(--line);background:var(--cream-2)}
 .map iframe{display:block;width:100%;height:392px;border:0}
 .map-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
 .map-foot a{border-bottom:1px solid var(--ink);display:inline-flex;align-items:center;gap:6px;font-size:var(--s-label);letter-spacing:.1em;text-transform:uppercase}
@@ -367,10 +368,10 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .chat-foot a{font-size:var(--s-label);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--ink);display:inline-flex;align-items:center;gap:5px}
 .chat-foot svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.5}
 
-.plog{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.plog{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .plog a{
   min-height:132px;padding:22px 16px;display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--line);border-radius:20px;background:var(--cream);
+  border:var(--bw) solid var(--line);border-radius:20px;background:var(--cream);
   transition:background .22s,border-color .22s,transform .22s;
 }
 .plog a:hover{background:var(--cream-2);border-color:rgba(86,97,46,.45);transform:translateY(-2px)}
@@ -388,18 +389,18 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 @supports (border-radius: 1px){
   .hdr{border-radius:0 0 24px 24px}
   .hdr-cta{border-radius:999px;padding:11px 20px}
-  .lang-btn{border-radius:999px;padding:9px 15px}
-  .lang-list{border-radius:16px;overflow:hidden;margin-top:8px;border-color:var(--line)}
+  .lang-btn{border-radius:12px;padding:9px 14px}
+  .lang-list{border-radius:12px;overflow:hidden;margin-top:8px;border-color:var(--line);box-shadow:0 14px 34px rgba(28,26,22,.14)}
   .burger{border-radius:14px}
   .lang-list button{border-radius:0}
 
-  .hero-media{border-radius:24px;overflow:hidden;margin:34px 0 34px;border:1px solid var(--line)}
+  .hero-media{border-radius:24px;overflow:hidden;margin:34px 0 34px;border:var(--bw) solid var(--line)}
   .hero-media .tag{border-radius:0 16px 0 0;border-top:0;border-right:0;border-left:1px solid var(--line)}
   .hero h1,.hero .lead{max-width:100%}
 
   .btn{border-radius:999px;padding:15px 28px}
   .facts-in>div{padding:22px 26px}
-  .facts-in>div+div{border-left:1px solid var(--line-soft)}
+  .facts-in>div+div{}
 
   .sec+.sec{border-top:0}
 
@@ -408,7 +409,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   .badge-src{border-radius:999px;padding:12px 20px}
   .mini-list li{border-radius:12px}
 
-  .prow{border-radius:24px;border:1px solid var(--line);overflow:hidden;background:var(--cream)}
+  .prow{border-radius:24px;border:var(--bw) solid var(--line);overflow:hidden;background:var(--cream)}
   .prow-img{border-right:0}
   .prow .go{border-bottom:0;border-radius:999px;background:var(--cream-2);padding:9px 16px;border:1px solid var(--line-soft)}
   .prow:hover .go{background:var(--brand);color:var(--cream);border-color:var(--brand)}
@@ -416,7 +417,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   .band-in{padding:52px 44px}
 
   .steps{border:0;gap:14px;display:grid}
-  .step{border:1px solid var(--line);border-radius:20px;padding:26px 24px 30px;background:var(--cream)}
+  .step{border:var(--bw) solid var(--line);border-radius:20px;padding:26px 24px 30px;background:var(--cream)}
 
   .plog{border:0;gap:14px}
   .plog div{border:1px solid var(--line);border-radius:20px;min-height:132px}
@@ -425,12 +426,12 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   .shop{border-radius:22px;padding:26px}
   .shop .go{border-bottom:0;border-radius:999px;border:1px solid var(--line-soft);padding:8px 15px}
 
-  .c-list{border-radius:20px;border:1px solid var(--line);overflow:hidden;background:var(--cream)}
-  .c-row{border-top:0;border-bottom:1px solid var(--line-soft);padding:18px 22px}
-  .c-row:last-child{border-bottom:0}
+  .c-list{border-radius:20px;border:var(--bw) solid var(--line);overflow:hidden;background:var(--cream)}
+  .c-row{padding:18px 22px}
+
   .socials a{border-radius:14px;width:46px;height:46px}
-  .map{border-radius:24px;overflow:hidden;border:1px solid var(--line)}
-  .map-foot{border-top:1px solid var(--line-soft);padding:14px 20px}
+  .map{border-radius:24px;overflow:hidden;border:var(--bw) solid var(--line)}
+  .map-foot{padding:14px 20px}
   .map-foot a{border-bottom:0;border-radius:999px;border:1px solid var(--line-soft);padding:7px 14px}
 
   .ftr-bot button{border-bottom:0;border-radius:999px;border:1px solid var(--line-soft);padding:6px 14px}
@@ -482,7 +483,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .map-foot{padding:14px 22px}
 @media (max-width:760px){
   .sec-alt::before,.band::before{left:0;right:0;border-radius:24px}
-  .hero-media{margin:0;border-radius:0 0 20px 20px}
+  .hero-media{margin:0;border-radius:20px}
   .prow-b{padding:22px 20px}
   .c-row{padding:16px 18px}
   .shop{padding:24px 22px 22px}
@@ -490,8 +491,8 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 }
 
 /* появление при скролле */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-.rv.in{opacity:1;transform:none}
+
+
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* ===== АДАПТИВ ===== */
@@ -521,7 +522,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .nav.open a{width:100%;padding:14px var(--pad);color:var(--ink);border-bottom:1px solid var(--line-soft)}
 }
 @media (max-width:760px){
-  :root{--pad:18px;--s-body:15.5px;--s-head:clamp(24px,7.6vw,34px)}
+  :root{--pad:20px;--s-body:15.5px;--s-head:clamp(24px,7.6vw,34px)}
   .sec{padding:56px 0}
   .hdr-in{height:62px;gap:12px}
   .hdr .logo{height:23px}
@@ -537,10 +538,10 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   .hero-meta{padding-top:24px;gap:8px 18px}
   .hero-media{aspect-ratio:4/3}
   .facts-in{grid-template-columns:1fr}
-  .facts-in>div{padding:14px 58px 14px 0}
+  .facts-in>div{padding:14px 44px 14px 0}
   .facts-in>div+div{border-left:0;border-top:1px solid var(--line-soft);padding-left:0}
   .prow{grid-template-columns:1fr}
-  .prow-img{border-right:0;border-bottom:1px solid var(--ink);aspect-ratio:16/10}
+  .prow-img{border-right:0;aspect-ratio:16/10}
   .prow-b{grid-template-columns:1fr;padding:20px}
   .prow .num{display:none}
   .prow .go{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}
@@ -553,7 +554,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   .step:nth-child(3){border-bottom:1px solid var(--line)}
   .shops{grid-template-columns:1fr}
   .ftr-top{grid-template-columns:1fr}
-  .c-row{grid-template-columns:22px 1fr;gap:4px 10px;padding:14px 0}
+  .c-row{grid-template-columns:22px 1fr;gap:4px 10px;padding:16px 18px}
   .c-row dt{grid-column:2}
   .c-row dd{grid-column:2}
   .c-row>svg{grid-row:1;grid-column:1;margin-top:4px}
@@ -602,20 +603,177 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 }
 
 /* ===== стена партнёров: финальные правила ===== */
-.plog{display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:14px !important;border:0 !important}
-.plog>a{width:100%;min-height:132px;padding:20px 14px;display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--line);border-radius:20px;background:var(--cream);overflow:hidden}
-.plog>a img{display:block;max-width:100%;max-height:44px;width:auto;height:auto;object-fit:contain;
-  filter:grayscale(1) brightness(.45);opacity:.8}
-.plog>a:hover img{filter:none;opacity:1}
-@media (max-width:1080px){.plog{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
-@media (max-width:760px){.plog{grid-template-columns:1fr 1fr !important;gap:12px !important}.plog>a{min-height:104px;padding:14px 10px}.plog>a img{max-height:36px}}
+.plog{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:16px !important;border:0 !important}
+.plog>a{width:100%;min-height:132px;padding:24px 18px;display:flex;align-items:center;justify-content:center;
+  border:var(--bw) solid var(--line);border-radius:20px;background:var(--cream);overflow:hidden}
+.plog>a img{display:block;max-width:100%;max-height:84px;width:auto;height:auto;
+  object-fit:contain;filter:none;opacity:1;transition:filter .2s ease,opacity .2s ease}
+
+/* наведение обязано перебивать любые правила выше */
+.plog>a:hover img,.plog>a:focus-visible img{filter:none !important;opacity:1 !important}
+@media (max-width:1080px){.plog{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:14px !important}.plog>a{min-height:124px!important;padding:20px 16px!important}.plog>a img{max-height:70px!important}}
+@media (max-width:760px){.plog{grid-template-columns:1fr 1fr !important;gap:12px !important}.plog>a{min-height:104px;padding:20px 14px}.plog>a img{max-height:54px!important}}
+
+/* ===== шаги: одна карточка без остаточных линий старой сетки ===== */
+@media (max-width:1080px){
+  .steps{grid-template-columns:1fr 1fr;gap:14px;border:0}
+  .step{border:var(--bw) solid var(--line) !important;border-radius:20px;background:var(--cream);
+        padding:24px 22px 28px !important;width:auto}
+}
+@media (max-width:760px){
+  .steps{grid-template-columns:1fr;gap:14px;border:0}
+  .step{border:var(--bw) solid var(--line) !important;border-radius:20px !important;
+        padding:22px 20px 26px !important;width:auto}
+}
+
+/* контакты: единый контур карточки, без внутренних линий */
+.c-list .c-row,.c-list .c-row:not(:last-child),.c-list .c-row:first-child,.c-list .c-row:last-child{
+  border:0 !important;border-top:0 !important;border-bottom:0 !important;box-shadow:none !important}
+.c-list .c-row dd a{border-bottom:1px solid transparent !important}
+.c-list .c-row dd a:hover{border-bottom-color:var(--brand) !important}
+.plog>a{border:var(--bw) solid var(--line) !important}
+.plog>a:hover{border-color:rgba(86,97,46,.55) !important}
+
+/* ============================================================
+   ФИНАЛЬНАЯ ГЕОМЕТРИЯ — действует на ВСЕХ ширинах (десктоп,
+   планшет 1080, мобильный 760). Один контур. Без линий-разделителей.
+   ============================================================ */
+:root{--bw:1px;--line:rgba(28,26,22,.26);--line-soft:rgba(28,26,22,.13)}
+
+/* 1) снять ВСЕ декоративные линии: границы секций, разделители строк,
+      подчёркивания в футере, линии у бэндов и подписей к фото */
+.hdr,.hero,.facts,.band,.steps,.band::before,.sec-alt::before,
+.c-row,.c-row:first-child,.c-row:last-child,
+.map-foot,.ftr,.ftr-bot,.facts-in>div+div,.prow-img,.nav.open,.nav.open a,
+.about-media figcaption,.hero-media .tag,.step,.steps .step:nth-child(1),
+.steps .step:nth-child(2),.steps .step:nth-child(3){
+  border:0 !important}
+
+/* 2) контур — только у настоящих блоков, один цвет и одна толщина */
+.hero-media,.about-media,.prow,.shop,.c-list,.map,.plog>a,.socials a,
+.step,.lang-list,.chat-panel{
+  border:var(--bw) solid var(--line) !important}
+.plog>a:hover{border-color:rgba(86,97,46,.6) !important}
+.shop:hover{border-color:var(--brand) !important}
+
+/* 3) логотипы: серые + цвет по наведению; на сенсорных экранах
+      (планшет/телефон) наведения нет — показываем цвет сразу */
+/* инверсия: по умолчанию ЦВЕТ, серым делаем только когда НЕ наведён —
+   так ни одно правило не может «заблокировать» перекраску */
+.plog>a img{filter:none;opacity:1;transition:filter .2s ease,opacity .2s ease}
+.plog>a:not(:hover):not(:focus-visible) img{filter:grayscale(1) !important;opacity:.86 !important}
+@media (hover:none),(pointer:coarse){
+  /* на тач-экранах наведения нет вообще — показываем цвет всегда */
+  .plog>a:not(:hover):not(:focus-visible) img,
+  .plog>a img{filter:none !important;opacity:1 !important}
+}
+
+/* СТРАХОВКА: контакты и шаги — ни одной внутренней линии на любой ширине */
+.c-list .c-row,.c-list .c-row:nth-child(n),.c-list .c-row+.c-row{
+  border:0 !important;box-shadow:none !important;background-image:none !important}
+.steps .step,.steps .step:nth-child(n){
+  border:var(--bw) solid var(--line) !important;border-radius:20px !important}
+.steps{border:0 !important;background:transparent !important}
+.ftr{border-top:0 !important}
+
+/* мобильное меню: не выходит за экран, прокручивается, поверх контента */
+@media (max-width:760px){
+  .nav.open{max-height:calc(100vh - 62px);overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:85;box-shadow:0 18px 34px rgba(28,26,22,.14)}
+}
+
+/* ===== ПАРТНЁРЫ: оптический вес каждого логотипа =====
+   Высота подобрана так, чтобы надписи выглядели одного размера,
+   а круглый Organic Food не проигрывал по массе. Широкий M·Clinic
+   ограничен меньшей высотой — при равной высоте он доминировал. */
+.plog>a{min-height:156px !important}
+.plog>a:nth-child(1) img{max-height:60px !important;max-width:100% !important}
+.plog>a:nth-child(2) img{max-height:58px !important;max-width:100% !important}
+.plog>a:nth-child(3) img{max-height:108px !important;max-width:100% !important}
+.plog>a:nth-child(4) img{max-height:54px !important;max-width:100% !important}
+.plog>a:nth-child(5) img{max-height:44px !important;max-width:82% !important}
+.plog>a:nth-child(6) img{max-height:54px !important;max-width:100% !important}
+
+@media (max-width:1080px){
+  .plog>a{min-height:140px !important}
+  .plog>a:nth-child(1) img{max-height:52px !important}
+  .plog>a:nth-child(2) img{max-height:50px !important}
+  .plog>a:nth-child(3) img{max-height:96px !important}
+  .plog>a:nth-child(4) img{max-height:48px !important}
+  .plog>a:nth-child(5) img{max-height:40px !important}
+  .plog>a:nth-child(6) img{max-height:48px !important}
+  /* фото о компании на планшете: не растягиваем вертикальный кадр на всю высоту */
+  .about-media img{aspect-ratio:16/9 !important;max-height:430px}
+}
+@media (max-width:760px){
+  .plog>a{min-height:116px !important}
+  .plog>a:nth-child(1) img{max-height:44px !important}
+  .plog>a:nth-child(2) img{max-height:42px !important}
+  .plog>a:nth-child(3) img{max-height:78px !important}
+  .plog>a:nth-child(4) img{max-height:40px !important}
+  .plog>a:nth-child(5) img{max-height:34px !important}
+  .plog>a:nth-child(6) img{max-height:40px !important}
+}
+
+/* ===== ИКОНКИ: размер под задачу =====
+   Прежние 13–17px при кегле заголовков 46px читались как случайные пятна. */
+.lbl svg{width:15px;height:15px;stroke-width:1.25;opacity:.8}
+.hdr-cta svg{width:15px;height:15px;stroke-width:1.5}
+.hero-meta svg{width:15px;height:15px;stroke-width:1.25}
+.facts-in svg{width:22px;height:22px;stroke-width:1.15;opacity:.75}
+.mini-list svg{width:16px;height:16px;stroke-width:1.7}
+.badge-src svg{width:15px;height:15px;stroke-width:1.35}
+.prow-b .head svg{width:22px;height:22px;stroke-width:1.15;opacity:.7}
+.prow .go svg{width:13px;height:13px;stroke-width:1.7}
+.band-ic svg{width:26px;height:26px;stroke-width:1.1}
+.step-ic svg{width:22px;height:22px;stroke-width:1.15;opacity:.7}
+.shop .top svg{width:20px;height:20px;stroke-width:1.35;opacity:.65}
+.c-row>svg{width:17px;height:17px;stroke-width:1.3;opacity:.7}
+.socials svg{width:18px;height:18px;stroke-width:1.4}
+.map-foot svg{width:12px;height:12px;stroke-width:1.6}
+.btn svg{width:15px;height:15px;stroke-width:1.5}
+.lang-btn svg{width:10px;height:10px;stroke-width:1.9}
+
+@media (max-width:760px){
+  .lbl svg{width:14px;height:14px}
+  .facts-in svg{width:20px;height:20px}
+  .prow-b .head svg{width:20px;height:20px}
+  .step-ic svg{width:20px;height:20px}
+  .band-ic svg{width:22px;height:22px}
+  .c-row>svg{width:16px;height:16px}
+}
+
+/* ===== ПАРТНЁРЫ: выравнивание по оптической массе, вторая итерация ===== */
+.plog>a{min-height:164px !important}
+.plog>a:nth-child(1) img{max-height:56px !important}
+.plog>a:nth-child(2) img{max-height:52px !important}
+.plog>a:nth-child(3) img{max-height:118px !important}
+.plog>a:nth-child(4) img{max-height:64px !important}
+.plog>a:nth-child(5) img{max-height:44px !important;max-width:82% !important}
+.plog>a:nth-child(6) img{max-height:52px !important}
+@media (max-width:1080px){
+  .plog>a{min-height:146px !important}
+  .plog>a:nth-child(1) img{max-height:50px !important}
+  .plog>a:nth-child(2) img{max-height:48px !important}
+  .plog>a:nth-child(3) img{max-height:104px !important}
+  .plog>a:nth-child(4) img{max-height:58px !important}
+  .plog>a:nth-child(5) img{max-height:38px !important}
+  .plog>a:nth-child(6) img{max-height:48px !important}
+}
+@media (max-width:760px){
+  .plog>a{min-height:120px !important}
+  .plog>a:nth-child(1) img{max-height:44px !important}
+  .plog>a:nth-child(2) img{max-height:42px !important}
+  .plog>a:nth-child(3) img{max-height:86px !important}
+  .plog>a:nth-child(4) img{max-height:48px !important}
+  .plog>a:nth-child(5) img{max-height:32px !important}
+  .plog>a:nth-child(6) img{max-height:40px !important}
+}
 </style>
 </head>
 <body>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a href="#top" aria-label="DJIDALI"><img class="logo" src="assets/logo-cream.png" alt="DJIDALI" /></a>
+    <a href="#top" aria-label="DJIDALI"><img class="logo" src="assets/logo-cream.png" alt="DJIDALI" width="693" height="290" decoding="async" loading="lazy"></a>
     <nav class="nav" id="nav">
       <a href="#about" data-i18n="nav.about">Kompaniya</a>
       <a href="#products" data-i18n="nav.products">Mahsulotlar</a>
@@ -625,21 +783,22 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
     </nav>
     <div class="hdr-right">
       <div class="lang" id="lang">
-        <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">
+        <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">
           <span id="langCur">UZ</span>
-          <svg viewBox="0 0 12 12"><path d="M2 4.5 6 8.5 10 4.5"/></svg>
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </button>
         <ul class="lang-list" role="listbox" id="langList">
-          <li><button role="option" data-l="uz">O‘zbekcha <span class="code">UZ</span></button></li>
-          <li><button role="option" data-l="ru">Русский <span class="code">RU</span></button></li>
-          <li><button role="option" data-l="en">English <span class="code">EN</span></button></li>
+          <li><button type="button" role="option" data-l="uz">O‘zbekcha <span class="code">UZ</span></button></li>
+          <li><button type="button" role="option" data-l="ru">Русский <span class="code">RU</span></button></li>
+          <li><button type="button" role="option" data-l="en">English <span class="code">EN</span></button></li>
         </ul>
       </div>
       <a class="hdr-cta" href="https://t.me/djidaliuz_manager" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" />
+  <path d="M21 16v2a4 4 0 0 1-4 4h-5" /></svg>
         <span data-i18n="cta.manager">Menejer</span>
       </a>
-      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+      <button type="button" class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -649,23 +808,29 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="lbl"><svg viewBox="0 0 24 24"><path d="M12 2v20M5 9l7-7 7 7"/></svg><span data-i18n="hero.eyebrow">O‘zbekistondan · B2B</span></span>
+        <span class="lbl"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg><span data-i18n="hero.eyebrow">O‘zbekistondan · B2B</span></span>
         <h1 class="h1" data-i18n="hero.h1">O‘zbekistondan tabiiy mahsulot</h1>
         <p class="lead" data-i18n="hero.lead">Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. Xomashyo — «Dalvarzin» o‘rmon xo‘jaligidan. To‘g‘ridan-to‘g‘ri ishlab chiqaruvchidan.</p>
         <div class="hero-actions">
           <a class="btn" href="#products" data-i18n="hero.b1">Mahsulotlarni ko‘rish</a>
           <a class="btn btn-o" href="https://t.me/djidaliuz" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+  <path d="m21.854 2.147-10.94 10.939" /></svg>
             <span data-i18n="hero.b2">Telegram</span>
           </a>
         </div>
         <div class="hero-meta">
-          <div><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-i18n="hero.n1">Toshkent, Yashnobod</span></div>
-          <div><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zM3 7l3-3h12l3 3"/></svg><span data-i18n="hero.n2">Made in Uzbekistan</span></div>
+          <div><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg><span data-i18n="hero.n1">Toshkent, Yashnobod</span></div>
+          <div><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <polyline points="3.29 7 12 12 20.71 7" />
+  <path d="m7.5 4.27 9 5.15" /></svg><span data-i18n="hero.n2">Made in Uzbekistan</span></div>
         </div>
       </div>
       <figure class="hero-media">
-        <img src="assets/hero.jpg" alt="Na’matak" />
+        <img src="assets/hero.jpg" alt="Na’matak" width="1800" height="1250" decoding="async" fetchpriority="high">
         <span class="tag" data-i18n="img.sample">Namuna fotosurat · Unsplash</span>
       </figure>
     </div>
@@ -673,15 +838,33 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   <div class="facts">
     <div class="wrap facts-in">
       <div>
-        <svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z" />
+  <path d="M7 16v6" />
+  <path d="M13 19v3" />
+  <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" /></svg>
         <span data-i18n="strip.1"><b>«Dalvarzin»</b> — xomashyo manbasi</span>
       </div>
       <div>
-        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" />
+  <path d="m7 16.5-4.74-2.85" />
+  <path d="m7 16.5 5-3" />
+  <path d="M7 16.5v5.17" />
+  <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" />
+  <path d="m17 16.5-5-3" />
+  <path d="m17 16.5 4.74-2.85" />
+  <path d="M17 16.5v5.17" />
+  <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" />
+  <path d="M12 8 7.26 5.15" />
+  <path d="m12 8 4.74-2.85" />
+  <path d="M12 13.5V8" /></svg>
         <span data-i18n="strip.2"><b>Uch</b> toifa mahsulot</span>
       </div>
       <div>
-        <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M3 21h18"/></svg>
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10.189V14" />
+  <path d="M12 2v3" />
+  <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" />
+  <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76" />
+  <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /></svg>
         <span data-i18n="strip.3"><b>Eksportga</b> tayyor partiyalar</span>
       </div>
     </div>
@@ -692,19 +875,25 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   <div class="wrap">
     <div class="about">
       <figure class="about-media rv">
-        <img src="assets/about.jpg" alt="Na’matak" />
+        <img src="assets/about.jpg" alt="Na’matak" width="550" height="910" decoding="async" loading="lazy">
         <figcaption data-i18n="img.sample">Namuna fotosurat · Unsplash</figcaption>
       </figure>
       <div class="about-body">
-        <span class="lbl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg><span data-i18n="about.eyebrow">Kompaniya haqida</span></span>
+        <span class="lbl"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg><span data-i18n="about.eyebrow">Kompaniya haqida</span></span>
         <h2 class="h2" data-i18n="about.h2">Tabiat, musaffolik va sifat</h2>
         <p data-i18n="about.p1">DJIDALI na’matakni qayta ishlaydi va tayyor mahsulot ishlab chiqaradi. Xomashyo «Dalvarzin» o‘rmon xo‘jaligida yig‘iladi, qayta ishlash va qadoqlash — o‘z ishlab chiqarishimizda.</p>
         <ul class="mini-list">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="about.l1">Qisqa tarkib, qo‘shimchalarsiz</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="about.l2">Barqaror partiyalar va hujjatlar</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="about.l3">Kelishilgan muddatlar</span></li>
+          <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m9 12 2 2 4-4" /></svg><span data-i18n="about.l1">Qisqa tarkib, qo‘shimchalarsiz</span></li>
+          <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m9 12 2 2 4-4" /></svg><span data-i18n="about.l2">Barqaror partiyalar va hujjatlar</span></li>
+          <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m9 12 2 2 4-4" /></svg><span data-i18n="about.l3">Kelishilgan muddatlar</span></li>
         </ul>
-        <span class="badge-src"><svg viewBox="0 0 24 24"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10Z"/></svg><span data-i18n="about.badge">«Dalvarzin» xomashyo manbasi</span></span>
+        <span class="badge-src"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" />
+  <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
+  <path d="M5 21h14" /></svg><span data-i18n="about.badge">«Dalvarzin» xomashyo manbasi</span></span>
       </div>
     </div>
   </div>
@@ -714,48 +903,65 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="lbl"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 11h16"/></svg><span data-i18n="prod.eyebrow">Mahsulotlar</span></span>
+        <span class="lbl"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <polyline points="3.29 7 12 12 20.71 7" />
+  <path d="m7.5 4.27 9 5.15" /></svg><span data-i18n="prod.eyebrow">Mahsulotlar</span></span>
         <h2 class="h2" data-i18n="prod.h2">Uch yo‘nalish — bitta sifat</h2>
       </div>
       <p class="lead" data-i18n="prod.lead">Har bir toifa o‘z liniyasida tayyorlanadi. Shartlar, narxlar va namunalar — menejer orqali.</p>
     </div>
 
     <article class="prow rv">
-      <div class="prow-img"><img src="assets/p1.jpg" alt="Na’matak ichimligi" /></div>
+      <div class="prow-img"><img src="assets/p1.jpg" alt="Na’matak ichimligi" width="1170" height="640" decoding="async" loading="lazy"></div>
       <div class="prow-b">
         <div class="head">
-          <svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M9 12h6M9 16h4"/></svg>
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8" />
+  <path d="M5 8h14" />
+  <path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0" />
+  <path d="m12 8 1-6h2" /></svg>
           <h3 class="h3" data-i18n="p1.h3">Na’matak ichimliklari</h3>
         </div>
         <span class="num">01</span>
         <p data-i18n="p1.p">Tabiiy na’matak asosidagi ichimliklar. Shakar miqdori va qadoqlash — kelishuv bo‘yicha.</p>
-        <a class="go" href="https://t.me/djidaliuz_manager" target="_blank" rel="noopener"><span data-i18n="p1.link">Shartlarni so‘rash</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="go" href="https://t.me/djidaliuz_manager" target="_blank" rel="noopener"><span data-i18n="p1.link">Shartlarni so‘rash</span><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a>
       </div>
     </article>
 
     <article class="prow rv">
-      <div class="prow-img"><img src="assets/p2.jpg" alt="Quritilgan na’matak" /></div>
+      <div class="prow-img"><img src="assets/p2.jpg" alt="Quritilgan na’matak" width="2048" height="1365" decoding="async" loading="lazy"></div>
       <div class="prow-b">
         <div class="head">
-          <svg viewBox="0 0 24 24"><path d="M12 3c3 2 5 4 5 7s-2 5-5 5-5-2-5-5 2-5 5-7Z"/><path d="M12 15v6"/></svg>
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" />
+  <circle cx="12" cy="8" r="2" />
+  <path d="M12 10v12" />
+  <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z" />
+  <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z" /></svg>
           <h3 class="h3" data-i18n="p2.h3">Quritilgan na’matak</h3>
         </div>
         <span class="num">02</span>
         <p data-i18n="p2.p">Butun va maydalangan meva. Namlik va saralash — texnik shartlarga muvofiq.</p>
-        <a class="go" href="https://t.me/djidaliuz_manager" target="_blank" rel="noopener"><span data-i18n="p2.link">Shartlarni so‘rash</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="go" href="https://t.me/djidaliuz_manager" target="_blank" rel="noopener"><span data-i18n="p2.link">Shartlarni so‘rash</span><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a>
       </div>
     </article>
 
     <article class="prow rv">
-      <div class="prow-img"><img src="assets/p3.jpg" alt="Jidadan shirinlik" /></div>
+      <div class="prow-img"><img src="assets/p3.jpg" alt="Jidadan shirinlik" width="1200" height="900" decoding="async" loading="lazy"></div>
       <div class="prow-b">
         <div class="head">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7v10.9" />
+  <path d="M14 6.1V17" />
+  <path d="M16 7V3a1 1 0 0 1 1.707-.707 2.5 2.5 0 0 0 2.152.717 1 1 0 0 1 1.131 1.131 2.5 2.5 0 0 0 .717 2.152A1 1 0 0 1 21 8h-4" />
+  <path d="M16.536 7.465a5 5 0 0 0-7.072 0l-2 2a5 5 0 0 0 0 7.07 5 5 0 0 0 7.072 0l2-2a5 5 0 0 0 0-7.07" />
+  <path d="M8 17v4a1 1 0 0 1-1.707.707 2.5 2.5 0 0 0-2.152-.717 1 1 0 0 1-1.131-1.131 2.5 2.5 0 0 0-.717-2.152A1 1 0 0 1 3 16h4" /></svg>
           <h3 class="h3" data-i18n="p3.h3">Jidadan tayyorlangan shirinlik</h3>
         </div>
         <span class="num">03</span>
         <p data-i18n="p3.p">An’anaviy retsept, na’matak va jida bilan. Qadoqlash — sovg‘a va chakana formatlarda.</p>
-        <a class="go" href="https://t.me/djidaliuz_manager" target="_blank" rel="noopener"><span data-i18n="p3.link">Shartlarni so‘rash</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="go" href="https://t.me/djidaliuz_manager" target="_blank" rel="noopener"><span data-i18n="p3.link">Shartlarni so‘rash</span><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg></a>
       </div>
     </article>
   </div>
@@ -763,11 +969,16 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 
 <div class="band">
   <div class="wrap band-in">
-    <p class="rv" data-i18n="band.p">Tabiat bergan ta’m — ortiqcha qo‘shimchalarsiz.</p>
+    <p data-i18n="band.p">Tabiat bergan ta’m — ortiqcha qo‘shimchalarsiz.</p>
     <div class="band-ic" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M12 22V8"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M12 16c0-3-2.5-6-6-6 0 3 2.5 6 6 6Z"/></svg>
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <svg viewBox="0 0 24 24"><path d="M4 9h16v11H4z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" />
+  <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
+  <path d="M5 21h14" /></svg>
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2" />
+  <circle cx="12" cy="12" r="10" /></svg>
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg>
     </div>
   </div>
 </div>
@@ -776,29 +987,44 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="lbl"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 6h8l2 2h6v8h-8l-2-2H4"/></svg><span data-i18n="how.eyebrow">Hamkorlik</span></span>
+        <span class="lbl"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" /></svg><span data-i18n="how.eyebrow">Hamkorlik</span></span>
         <h2 class="h2" data-i18n="how.h2">Qanday ishlaymiz</h2>
       </div>
       <p class="lead" data-i18n="how.lead">To‘rt qadam — murojaatdan yetkazib berishgacha. Har bir bosqichda menejer aloqada.</p>
     </div>
     <div class="steps">
-      <div class="step rv">
-        <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg><b>01</b></div>
+      <div class="step">
+        <div class="step-ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><b>01</b></div>
         <h3 data-i18n="s1.h">Murojaat</h3>
         <p data-i18n="s1.p">Telegram yoki telefon orqali yozasiz, hajm va muddatlarni aytasiz.</p>
       </div>
-      <div class="step rv">
-        <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M3 7l3-3h12l3 3M12 11v5M9.5 13.5h5"/></svg><b>02</b></div>
+      <div class="step">
+        <div class="step-ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16h6" />
+  <path d="M19 13v6" />
+  <path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" />
+  <path d="m7.5 4.27 9 5.15" />
+  <polyline points="3.29 7 12 12 20.71 7" />
+  <line x1="12" x2="12" y1="22" y2="12" /></svg><b>02</b></div>
         <h3 data-i18n="s2.h">Taklif va namunalar</h3>
         <p data-i18n="s2.p">Narxlar, qadoqlash variantlari va namunalarni yuboramiz.</p>
       </div>
-      <div class="step rv">
-        <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 13h6M9 17h4"/></svg><b>03</b></div>
+      <div class="step">
+        <div class="step-ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg><b>03</b></div>
         <h3 data-i18n="s3.h">Shartnoma</h3>
         <p data-i18n="s3.p">Hajm, muddat va to‘lov shartlarini hujjat bilan tasdiqlaymiz.</p>
       </div>
-      <div class="step rv">
-        <div class="step-ic"><svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h5l3 3v3h-8z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><b>04</b></div>
+      <div class="step">
+        <div class="step-ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+  <path d="M15 18H9" />
+  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+  <circle cx="17" cy="18" r="2" />
+  <circle cx="7" cy="18" r="2" /></svg><b>04</b></div>
         <h3 data-i18n="s4.h">Yetkazib berish</h3>
         <p data-i18n="s4.p">Partiyani qadoqlaymiz va kelishilgan manzilga yuboramiz.</p>
       </div>
@@ -810,18 +1036,22 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="lbl"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="16" cy="10" r="2.6"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M14.5 20a5 5 0 0 1 6.5-4.6"/></svg><span data-i18n="partners.eyebrow">Hamkorlar</span></span>
+        <span class="lbl"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3" />
+  <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+  <path d="m21 3 1 11h-2" />
+  <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+  <path d="M3 4h8" /></svg><span data-i18n="partners.eyebrow">Hamkorlar</span></span>
         <h2 class="h2" data-i18n="partners.h2">Biz bilan ishlayotganlar</h2>
       </div>
-      <p class="lead" data-i18n="partners.lead">Do‘konlar, distribyutorlar va HoReCa. Logotiplar kelishilgandan so‘ng joylashtiriladi.</p>
+      <p class="lead" data-i18n="partners.lead">Do‘konlar, distribyutorlar, HoReCa va boshqa hamkorlar — birgalikda ishlaymiz.</p>
     </div>
     <div class="plog">
-        <a href="#" aria-label="Korzinka"><img src="assets/partners/korzinka.png" alt="Korzinka" loading="lazy" /></a>
-        <a href="#" aria-label="GalMart"><img src="assets/partners/galmart.png" alt="GalMart supermarketi" loading="lazy" /></a>
-        <a href="#" aria-label="Organic Food"><img src="assets/partners/organic.png" alt="Organic Food" loading="lazy" /></a>
-        <a href="#" aria-label="InterContinental"><img src="assets/partners/intercontinental.png" alt="InterContinental Hotels &amp; Resorts" loading="lazy" /></a>
-        <a href="#" aria-label="M Clinic"><img src="assets/partners/mclinic.png" alt="M·Clinic" loading="lazy" /></a>
-        <a href="#" aria-label="Shoh Farm"><img src="assets/partners/shohfarm.png" alt="Shoh Farm" loading="lazy" /></a>
+        <a><img src="assets/partners/korzinka.png" alt="Korzinka" width="196" height="50" decoding="async" loading="lazy"></a>
+        <a><img src="assets/partners/galmart.png" alt="GalMart supermarketi" width="179" height="48" decoding="async" loading="lazy"></a>
+        <a><img src="assets/partners/organic.png" alt="Organic Food" width="114" height="132" decoding="async" loading="lazy"></a>
+        <a><img src="assets/partners/intercontinental.png" alt="InterContinental Hotels &amp; Resorts" width="139" height="54" decoding="async" loading="lazy"></a>
+        <a><img src="assets/partners/mclinic.png" alt="M·Clinic" width="417" height="92" decoding="async" loading="lazy"></a>
+        <a><img src="assets/partners/shohfarm.png" alt="Shoh Farm" width="119" height="52" decoding="async" loading="lazy"></a>
     </div>
   </div>
 </section>
@@ -830,24 +1060,31 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="lbl"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.2 12H5.2z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg><span data-i18n="shop.eyebrow">Qayerdan olish</span></span>
+        <span class="lbl"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" />
+  <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" />
+  <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></svg><span data-i18n="shop.eyebrow">Qayerdan olish</span></span>
         <h2 class="h2" data-i18n="shop.h2">Sotib olish</h2>
       </div>
       <p class="lead" data-i18n="shop.lead">Chakana xarid uchun rasmiy sahifalar. Ulgurji va eksport so‘rovlari — menejer orqali.</p>
     </div>
     <div class="shops">
-      <a class="shop rv" href="https://uzum.uz/ru/shop/djidali" target="_blank" rel="noopener">
-        <div class="top"><h3>Uzum Market</h3><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.2 12H5.2z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg></div>
+      <a class="shop" href="https://uzum.uz/ru/shop/djidali" target="_blank" rel="noopener">
+        <div class="top"><h3>Uzum Market</h3><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg></div>
         <p class="muted" data-i18n="shop.1.p">Rasmiy do‘kon: mahsulotlar, narxlar, yetkazib berish.</p>
         <span class="go" data-i18n="shop.open">Ochish</span>
       </a>
-      <a class="shop rv" href="https://www.instagram.com/djidali.uz/" target="_blank" rel="noopener">
-        <div class="top"><h3>Instagram</h3><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></svg></div>
+      <a class="shop" href="https://www.instagram.com/djidali.uz/" target="_blank" rel="noopener">
+        <div class="top"><h3>Instagram</h3><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg></div>
         <p class="muted" data-i18n="shop.2.p">Mahsulotlar, yangiliklar va brend hayoti.</p>
         <span class="go" data-i18n="shop.open">Ochish</span>
       </a>
-      <a class="shop rv" href="https://t.me/djidaliuz" target="_blank" rel="noopener">
-        <div class="top"><h3>Telegram</h3><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
+      <a class="shop" href="https://t.me/djidaliuz" target="_blank" rel="noopener">
+        <div class="top"><h3>Telegram</h3><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+  <path d="m21.854 2.147-10.94 10.939" /></svg></div>
         <p class="muted" data-i18n="shop.3.p">Kanal va menejer bilan bevosita aloqa.</p>
         <span class="go" data-i18n="shop.open">Ochish</span>
       </a>
@@ -859,7 +1096,8 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="lbl"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg><span data-i18n="c.eyebrow">Kontaktlar</span></span>
+        <span class="lbl"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg><span data-i18n="c.eyebrow">Kontaktlar</span></span>
         <h2 class="h2" data-i18n="c.h2">Bog‘lanish</h2>
       </div>
       <p class="lead" data-i18n="c.lead">Ofis va ishlab chiqarish — Toshkent, Yashnobod tumani.</p>
@@ -868,22 +1106,25 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
       <div>
         <dl class="c-list">
           <div class="c-row">
-            <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg>
             <dt data-i18n="c.addr">Manzil</dt>
             <dd data-i18n="c.addr.v">Toshkent, Yashnobod tumani, «Go‘zal» mahallasi, Yakkato‘l ko‘chasi, 18</dd>
           </div>
           <div class="c-row">
-            <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg>
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>
             <dt data-i18n="c.phone">Telefon</dt>
             <dd><a href="tel:+998931118393">+998 93 111 93 83</a></dd>
           </div>
           <div class="c-row">
-            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg>
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" /></svg>
             <dt data-i18n="c.mail">E-mail</dt>
             <dd><a href="mailto:djidalirosehip@gmail.com">djidalirosehip@gmail.com</a></dd>
           </div>
           <div class="c-row">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2" />
+  <circle cx="12" cy="12" r="10" /></svg>
             <dt data-i18n="c.hours">Ish vaqti</dt>
             <dd class="hrs">
               <span><b data-i18n="c.h.wd">Dush–Jum</b> · <span data-i18n="c.h.wd1">9:00–19:00</span></span>
@@ -892,17 +1133,26 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
           </div>
         </dl>
         <div class="socials">
-          <a href="https://t.me/djidaliuz" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg></a>
-          <a href="https://t.me/djidaliuz_manager" target="_blank" rel="noopener" aria-label="Manager"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></a>
-          <a href="https://www.instagram.com/djidali.uz/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></svg></a>
-          <a href="https://uzum.uz/ru/shop/djidali" target="_blank" rel="noopener" aria-label="Uzum"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.2 12H5.2z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg></a>
+          <a href="https://t.me/djidaliuz" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+  <path d="m21.854 2.147-10.94 10.939" /></svg></a>
+          <a href="https://t.me/djidaliuz_manager" target="_blank" rel="noopener" aria-label="Manager">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 11 2 2 4-4" />
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" /></svg></a>
+          <a href="https://www.instagram.com/djidali.uz/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg></a>
+          <a href="https://uzum.uz/ru/shop/djidali" target="_blank" rel="noopener" aria-label="Uzum"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg></a>
         </div>
       </div>
       <div class="map">
         <iframe src="https://yandex.uz/map-widget/v1/?ll=69.367762%2C41.281209&z=17&pt=69.367762,41.281209,pm2rdm" title="DJIDALI — Yandex xarita" loading="lazy" allowfullscreen></iframe>
         <div class="map-foot">
           <span class="muted" data-i18n="c.map">Toshkent · Yakkato‘l 18</span>
-          <a href="https://yandex.uz/maps/10335/tashkent/?ll=69.367492%2C41.280923&mode=whatshere&whatshere%5Bpoint%5D=69.367762%2C41.281209&whatshere%5Bzoom%5D=19.23&z=19" target="_blank" rel="noopener"><span data-i18n="c.mapopen">Yandex xaritada</span><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://yandex.uz/maps/10335/tashkent/?ll=69.367492%2C41.280923&mode=whatshere&whatshere%5Bpoint%5D=69.367762%2C41.281209&whatshere%5Bzoom%5D=19.23&z=19" target="_blank" rel="noopener"><span data-i18n="c.mapopen">Yandex xaritada</span><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></svg></a>
         </div>
       </div>
     </div>
@@ -914,7 +1164,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   <div class="wrap">
     <div class="ftr-top">
       <div>
-        <img class="logo" src="assets/logo-wine.png" alt="DJIDALI" />
+        <img class="logo" src="assets/logo-wine.png" alt="DJIDALI" width="693" height="290" decoding="async" loading="lazy">
         <p data-i18n="f.about">Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. O‘zbekistonda ishlab chiqariladi.</p>
       </div>
       <div>
@@ -938,218 +1188,365 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
     </div>
     <div class="ftr-bot">
       <span>© <span id="yr">2026</span> DJIDALI</span>
-      <button id="policyOpen" data-i18n="f.policy">Maxfiylik siyosati</button>
+      <button type="button" id="policyOpen" data-i18n="f.policy">Maxfiylik siyosati</button>
     </div>
   </div>
 </footer>
-
-<div class="chat" id="chat">
-  <div class="chat-panel" role="dialog" aria-label="Chat">
-    <div class="chat-head">
-      <div class="chat-av">DJ</div>
-      <div class="chat-id">
-        <b data-i18n="chat.name">DJIDALI · Menejer</b>
-        <span><i></i><span data-i18n="chat.status">Onlayn</span></span>
-      </div>
-      <button class="chat-x" id="chatClose" aria-label="Close">
-        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
-      </button>
-    </div>
-    <div class="chat-body" id="chatBody">
-      <div class="msg" data-i18n="chat.greet">Assalomu alaykum! Mahsulot, narx va yetkazib berish bo‘yicha savolingizga javob beraman.</div>
-    </div>
-    <form class="chat-form" id="chatForm">
-      <input id="chatInput" type="text" data-i18n-ph="chat.ph" placeholder="Xabar yozing…" autocomplete="off" />
-      <button type="submit" aria-label="Send">
-        <svg viewBox="0 0 24 24"><path d="M3 11.5 21 4l-7 17-3-6.5-8-3Z"/></svg>
-      </button>
-    </form>
-    <div class="chat-foot">
-      <span data-i18n="chat.hint">Javob Telegram orqali keladi</span>
-      <a href="https://t.me/djidaliuz_manager" target="_blank" rel="noopener"><span data-i18n="chat.tg">Telegram</span><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    </div>
-  </div>
-  <button class="chat-btn" id="chatBtn" aria-label="Chat">
-    <span class="dot"></span>
-    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
-  </button>
-</div>
 
 <div id="policyModal" style="display:none;position:fixed;inset:0;z-index:95;background:rgba(28,26,22,.55);padding:20px;overflow:auto">
   <div class="policy-card" style="max-width:680px;margin:8vh auto;background:var(--cream);border:1px solid var(--line);padding:34px;border-radius:24px">
     <div style="display:flex;justify-content:space-between;gap:18px;align-items:start">
       <h2 class="h3" data-i18n="pol.h">Maxfiylik siyosati</h2>
-      <button id="policyClose" aria-label="Close" style="border:1px solid var(--ink);width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center">
-        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      <button type="button" id="policyClose" aria-label="Close" style="border:1px solid var(--ink);width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center">
+        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg>
       </button>
     </div>
     <p class="lead" style="margin-top:18px" data-i18n="pol.p">Sayt faqat texnik ma’lumotlarni yig‘adi. Formalar yo‘q — so‘rovlar Telegram, telefon yoki e-mail orqali qabul qilinadi. Onlayn-chat (Jivo) cookie-fayllardan foydalanadi. Ma’lumotlar uchinchi shaxslarga berilmaydi.</p>
   </div>
 </div>
 
+
+<!-- ===== i18n + UI ===== -->
 <script>
-const T = {
-uz:{
-"nav.about":"Kompaniya","nav.products":"Mahsulotlar","nav.how":"Hamkorlik","nav.buy":"Qayerdan olish","nav.contacts":"Kontaktlar",
-"cta.manager":"Menejer",
-"hero.eyebrow":"O‘zbekistondan · B2B","hero.h1":"O‘zbekistondan tabiiy mahsulot",
-"hero.lead":"Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. Xomashyo — «Dalvarzin» o‘rmon xo‘jaligidan. To‘g‘ridan-to‘g‘ri ishlab chiqaruvchidan.",
-"hero.b1":"Mahsulotlarni ko‘rish","hero.b2":"Telegram","hero.n1":"Toshkent, Yashnobod","hero.n2":"Made in Uzbekistan","img.sample":"Namuna fotosurat · Unsplash",
-"strip.1":"<b>«Dalvarzin»</b> — xomashyo manbasi","strip.2":"<b>Uch</b> toifa mahsulot","strip.3":"<b>Eksportga</b> tayyor partiyalar",
-"about.eyebrow":"Kompaniya haqida","about.h2":"Tabiat, musaffolik va sifat",
-"about.p1":"DJIDALI na’matakni qayta ishlaydi va tayyor mahsulot ishlab chiqaradi. Xomashyo «Dalvarzin» o‘rmon xo‘jaligida yig‘iladi, qayta ishlash va qadoqlash — o‘z ishlab chiqarishimizda.",
-"about.l1":"Qisqa tarkib, qo‘shimchalarsiz","about.l2":"Barqaror partiyalar va hujjatlar","about.l3":"Kelishilgan muddatlar","about.badge":"«Dalvarzin» xomashyo manbasi",
-"prod.eyebrow":"Mahsulotlar","prod.h2":"Uch yo‘nalish — bitta sifat","prod.lead":"Har bir toifa o‘z liniyasida tayyorlanadi. Shartlar, narxlar va namunalar — menejer orqali.",
-"p1.h3":"Na’matak ichimliklari","p1.p":"Tabiiy na’matak asosidagi ichimliklar. Shakar miqdori va qadoqlash — kelishuv bo‘yicha.","p1.link":"Shartlarni so‘rash",
-"p2.h3":"Quritilgan na’matak","p2.p":"Butun va maydalangan meva. Namlik va saralash — texnik shartlarga muvofiq.","p2.link":"Shartlarni so‘rash",
-"p3.h3":"Jidadan tayyorlangan shirinlik","p3.p":"An’anaviy retsept, na’matak va jida bilan. Qadoqlash — sovg‘a va chakana formatlarda.","p3.link":"Shartlarni so‘rash",
-"band.p":"Tabiat bergan ta’m — ortiqcha qo‘shimchalarsiz.","partners.eyebrow":"Hamkorlar","partners.h2":"Biz bilan ishlayotganlar","partners.lead":"Do‘konlar, distribyutorlar, HoReCa va boshqa hamkorlar — birgalikda ishlaymiz.",
-"how.eyebrow":"Hamkorlik","how.h2":"Qanday ishlaymiz","how.lead":"To‘rt qadam — murojaatdan yetkazib berishgacha. Har bir bosqichda menejer aloqada.",
-"s1.h":"Murojaat","s1.p":"Telegram yoki telefon orqali yozasiz, hajm va muddatlarni aytasiz.",
-"s2.h":"Taklif va namunalar","s2.p":"Narxlar, qadoqlash variantlari va namunalarni yuboramiz.",
-"s3.h":"Shartnoma","s3.p":"Hajm, muddat va to‘lov shartlarini hujjat bilan tasdiqlaymiz.",
-"s4.h":"Yetkazib berish","s4.p":"Partiyani qadoqlaymiz va kelishilgan manzilga yuboramiz.",
-"shop.eyebrow":"Qayerdan olish","shop.h2":"Sotib olish","shop.lead":"Chakana xarid uchun rasmiy sahifalar. Ulgurji va eksport so‘rovlari — menejer orqali.",
-"shop.1.p":"Rasmiy do‘kon: mahsulotlar, narxlar, yetkazib berish.","shop.2.p":"Mahsulotlar, yangiliklar va brend hayoti.","shop.3.p":"Kanal va menejer bilan bevosita aloqa.","shop.open":"Ochish",
-"c.eyebrow":"Kontaktlar","c.h2":"Bog‘lanish","c.lead":"Ofis va ishlab chiqarish — Toshkent, Yashnobod tumani.",
-"c.addr":"Manzil","c.addr.v":"Toshkent, Yashnobod tumani, «Go‘zal» mahallasi, Yakkato‘l ko‘chasi, 18",
-"c.phone":"Telefon","c.mail":"E-mail","c.hours":"Ish vaqti","c.h.wd":"Dush–Jum","c.h.wd1":"9:00–19:00","c.h.sat":"Shan","c.h.sat1":"10:00–16:00",
-"c.map":"Toshkent · Yakkato‘l 18","c.mapopen":"Yandex xaritada",
-"f.about":"Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. O‘zbekistonda ishlab chiqariladi.",
-"f.nav":"Bo‘limlar","f.contacts":"Aloqa","f.policy":"Maxfiylik siyosati","chat.name":"DJIDALI · Menejer","chat.status":"Onlayn","chat.greet":"Assalomu alaykum! Mahsulot, narx va yetkazib berish bo‘yicha savolingizga javob beraman.","chat.ph":"Xabar yozing…","chat.hint":"Javob Telegram orqali keladi","chat.tg":"Telegram",
-"pol.h":"Maxfiylik siyosati","pol.p":"Sayt faqat texnik ma’lumotlarni yig‘adi. Formalar yo‘q — so‘rovlar Telegram, telefon yoki e-mail orqali qabul qilinadi. Onlayn-chat (Jivo) cookie-fayllardan foydalanadi. Ma’lumotlar uchinchi shaxslarga berilmaydi."
+(function(){
+"use strict";
+var T = {
+"uz": {
+"nav.about": "Kompaniya",
+"nav.products": "Mahsulotlar",
+"nav.how": "Hamkorlik",
+"nav.buy": "Qayerdan olish",
+"nav.contacts": "Kontaktlar",
+"cta.manager": "Menejer",
+"hero.eyebrow": "O‘zbekistondan · B2B",
+"hero.h1": "O‘zbekistondan tabiiy mahsulot",
+"hero.lead": "Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. Xomashyo — «Dalvarzin» o‘rmon xo‘jaligidan. To‘g‘ridan-to‘g‘ri ishlab chiqaruvchidan.",
+"hero.b1": "Mahsulotlarni ko‘rish",
+"hero.b2": "Telegram",
+"hero.n1": "Toshkent, Yashnobod",
+"hero.n2": "Made in Uzbekistan",
+"img.sample": "Namuna fotosurat · Unsplash",
+"strip.1": "<b>«Dalvarzin»</b> — xomashyo manbasi",
+"strip.2": "<b>Uch</b> toifa mahsulot",
+"strip.3": "<b>Eksportga</b> tayyor partiyalar",
+"about.eyebrow": "Kompaniya haqida",
+"about.h2": "Tabiat, musaffolik va sifat",
+"about.p1": "DJIDALI na’matakni qayta ishlaydi va tayyor mahsulot ishlab chiqaradi. Xomashyo «Dalvarzin» o‘rmon xo‘jaligida yig‘iladi, qayta ishlash va qadoqlash — o‘z ishlab chiqarishimizda.",
+"about.l1": "Qisqa tarkib, qo‘shimchalarsiz",
+"about.l2": "Barqaror partiyalar va hujjatlar",
+"about.l3": "Kelishilgan muddatlar",
+"about.badge": "«Dalvarzin» xomashyo manbasi",
+"prod.eyebrow": "Mahsulotlar",
+"prod.h2": "Uch yo‘nalish — bitta sifat",
+"prod.lead": "Har bir toifa o‘z liniyasida tayyorlanadi. Shartlar, narxlar va namunalar — menejer orqali.",
+"p1.h3": "Na’matak ichimliklari",
+"p1.p": "Tabiiy na’matak asosidagi ichimliklar. Shakar miqdori va qadoqlash — kelishuv bo‘yicha.",
+"p1.link": "Shartlarni so‘rash",
+"p2.h3": "Quritilgan na’matak",
+"p2.p": "Butun va maydalangan meva. Namlik va saralash — texnik shartlarga muvofiq.",
+"p2.link": "Shartlarni so‘rash",
+"p3.h3": "Jidadan tayyorlangan shirinlik",
+"p3.p": "An’anaviy retsept, na’matak va jida bilan. Qadoqlash — sovg‘a va chakana formatlarda.",
+"p3.link": "Shartlarni so‘rash",
+"band.p": "Tabiat bergan ta’m — ortiqcha qo‘shimchalarsiz.",
+"partners.eyebrow": "Hamkorlar",
+"partners.h2": "Biz bilan ishlayotganlar",
+"partners.lead": "Do‘konlar, distribyutorlar, HoReCa va boshqa hamkorlar — birgalikda ishlaymiz.",
+"how.eyebrow": "Hamkorlik",
+"how.h2": "Qanday ishlaymiz",
+"how.lead": "To‘rt qadam — murojaatdan yetkazib berishgacha. Har bir bosqichda menejer aloqada.",
+"s1.h": "Murojaat",
+"s1.p": "Telegram yoki telefon orqali yozasiz, hajm va muddatlarni aytasiz.",
+"s2.h": "Taklif va namunalar",
+"s2.p": "Narxlar, qadoqlash variantlari va namunalarni yuboramiz.",
+"s3.h": "Shartnoma",
+"s3.p": "Hajm, muddat va to‘lov shartlarini hujjat bilan tasdiqlaymiz.",
+"s4.h": "Yetkazib berish",
+"s4.p": "Partiyani qadoqlaymiz va kelishilgan manzilga yuboramiz.",
+"shop.eyebrow": "Qayerdan olish",
+"shop.h2": "Sotib olish",
+"shop.lead": "Chakana xarid uchun rasmiy sahifalar. Ulgurji va eksport so‘rovlari — menejer orqali.",
+"shop.1.p": "Rasmiy do‘kon: mahsulotlar, narxlar, yetkazib berish.",
+"shop.2.p": "Mahsulotlar, yangiliklar va brend hayoti.",
+"shop.3.p": "Kanal va menejer bilan bevosita aloqa.",
+"shop.open": "Ochish",
+"c.eyebrow": "Kontaktlar",
+"c.h2": "Bog‘lanish",
+"c.lead": "Ofis va ishlab chiqarish — Toshkent, Yashnobod tumani.",
+"c.addr": "Manzil",
+"c.addr.v": "Toshkent, Yashnobod tumani, «Go‘zal» mahallasi, Yakkato‘l ko‘chasi, 18",
+"c.phone": "Telefon",
+"c.mail": "E-mail",
+"c.hours": "Ish vaqti",
+"c.h.wd": "Dush–Jum",
+"c.h.wd1": "9:00–19:00",
+"c.h.sat": "Shan",
+"c.h.sat1": "10:00–16:00",
+"c.map": "Toshkent · Yakkato‘l 18",
+"c.mapopen": "Yandex xaritada",
+"f.about": "Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. O‘zbekistonda ishlab chiqariladi.",
+"f.nav": "Bo‘limlar",
+"f.contacts": "Aloqa",
+"f.policy": "Maxfiylik siyosati",
+"pol.h": "Maxfiylik siyosati",
+"pol.p": "Sayt faqat texnik ma’lumotlarni yig‘adi. Formalar yo‘q — so‘rovlar Telegram, telefon yoki e-mail orqali qabul qilinadi. Onlayn-chat (Jivo) cookie-fayllardan foydalanadi. Ma’lumotlar uchinchi shaxslarga berilmaydi."
 },
-ru:{
-"nav.about":"Компания","nav.products":"Продукция","nav.how":"Сотрудничество","nav.buy":"Где купить","nav.contacts":"Контакты",
-"cta.manager":"Менеджер",
-"hero.eyebrow":"Узбекистан · B2B","hero.h1":"Натуральная продукция из Узбекистана",
-"hero.lead":"Напитки из шиповника, сушёный шиповник и сладости из джиды. Сырьё — из лесного хозяйства «Дальварзин». Напрямую от производителя.",
-"hero.b1":"Смотреть продукцию","hero.b2":"Telegram","hero.n1":"Ташкент, Яшнабад","hero.n2":"Made in Uzbekistan","img.sample":"Фото-образец · Unsplash",
-"strip.1":"<b>«Дальварзин»</b> — источник сырья","strip.2":"<b>Три</b> категории продукции","strip.3":"<b>Партии</b>, готовые к экспорту",
-"about.eyebrow":"О компании","about.h2":"Природа, чистота и качество",
-"about.p1":"DJIDALI перерабатывает шиповник и выпускает готовую продукцию. Сырьё собирается в лесном хозяйстве «Дальварзин», переработка и упаковка — на собственном производстве.",
-"about.l1":"Короткий состав, без добавок","about.l2":"Стабильные партии и документы","about.l3":"Согласованные сроки","about.badge":"Сырьё из «Дальварзин»",
-"prod.eyebrow":"Продукция","prod.h2":"Три направления — одно качество","prod.lead":"Каждая категория готовится на своей линии. Условия, цены и образцы — через менеджера.",
-"p1.h3":"Напитки из шиповника","p1.p":"Напитки на основе натурального шиповника. Сахар и упаковка — по согласованию.","p1.link":"Запросить условия",
-"p2.h3":"Сушёный шиповник","p2.p":"Целый и измельчённый. Влажность и калибровка — по техническим условиям.","p2.link":"Запросить условия",
-"p3.h3":"Сладости из джиды","p3.p":"Традиционный рецепт, с шиповником и джидой. Подарочная и розничная упаковка.","p3.link":"Запросить условия",
-"band.p":"Вкус, который даёт природа — без лишних добавок.","partners.eyebrow":"Партнёры","partners.h2":"С нами работают","partners.lead":"Магазины, дистрибьюторы, HoReCa и другие партнёры — работаем вместе.",
-"how.eyebrow":"Сотрудничество","how.h2":"Как мы работаем","how.lead":"Четыре шага — от обращения до поставки. На каждом этапе менеджер на связи.",
-"s1.h":"Обращение","s1.p":"Пишете в Telegram или звоните, называете объём и сроки.",
-"s2.h":"Предложение и образцы","s2.p":"Отправляем цены, варианты упаковки и образцы.",
-"s3.h":"Договор","s3.p":"Фиксируем объём, сроки и условия оплаты документом.",
-"s4.h":"Поставка","s4.p":"Упаковываем партию и отправляем по согласованному адресу.",
-"shop.eyebrow":"Где купить","shop.h2":"Купить","shop.lead":"Официальные страницы для розничной покупки. Опт и экспорт — через менеджера.",
-"shop.1.p":"Официальный магазин: товары, цены, доставка.","shop.2.p":"Продукция, новости и жизнь бренда.","shop.3.p":"Канал и прямая связь с менеджером.","shop.open":"Открыть",
-"c.eyebrow":"Контакты","c.h2":"Связаться","c.lead":"Офис и производство — Ташкент, Яшнабадский район.",
-"c.addr":"Адрес","c.addr.v":"г. Ташкент, Яшнабадский район, махалля «Гузал», ул. Яккатол, 18",
-"c.phone":"Телефон","c.mail":"E-mail","c.hours":"Часы работы","c.h.wd":"Пн–Пт","c.h.wd1":"9:00–19:00","c.h.sat":"Сб","c.h.sat1":"10:00–16:00",
-"c.map":"Ташкент · Яккатол 18","c.mapopen":"Яндекс Карты",
-"f.about":"Напитки из шиповника, сушёный шиповник и сладости из джиды. Произведено в Узбекистане.",
-"f.nav":"Разделы","f.contacts":"Связь","f.policy":"Политика конфиденциальности","chat.name":"DJIDALI · Менеджер","chat.status":"Онлайн","chat.greet":"Здравствуйте! Отвечу на вопросы по продукции, ценам и доставке.","chat.ph":"Напишите сообщение…","chat.hint":"Ответ придёт в Telegram","chat.tg":"Telegram",
-"pol.h":"Политика конфиденциальности","pol.p":"Сайт собирает только технические данные. Форм нет — запросы принимаются через Telegram, телефон или e-mail. Онлайн-чат (Jivo) использует cookie. Данные не передаются третьим лицам."
+"ru": {
+"nav.about": "Компания",
+"nav.products": "Продукция",
+"nav.how": "Сотрудничество",
+"nav.buy": "Где купить",
+"nav.contacts": "Контакты",
+"cta.manager": "Менеджер",
+"hero.eyebrow": "Узбекистан · B2B",
+"hero.h1": "Натуральная продукция из Узбекистана",
+"hero.lead": "Напитки из шиповника, сушёный шиповник и сладости из джиды. Сырьё — из лесного хозяйства «Дальварзин». Напрямую от производителя.",
+"hero.b1": "Смотреть продукцию",
+"hero.b2": "Telegram",
+"hero.n1": "Ташкент, Яшнабад",
+"hero.n2": "Made in Uzbekistan",
+"img.sample": "Фото-образец · Unsplash",
+"strip.1": "<b>«Дальварзин»</b> — источник сырья",
+"strip.2": "<b>Три</b> категории продукции",
+"strip.3": "<b>Партии</b>, готовые к экспорту",
+"about.eyebrow": "О компании",
+"about.h2": "Природа, чистота и качество",
+"about.p1": "DJIDALI перерабатывает шиповник и выпускает готовую продукцию. Сырьё собирается в лесном хозяйстве «Дальварзин», переработка и упаковка — на собственном производстве.",
+"about.l1": "Короткий состав, без добавок",
+"about.l2": "Стабильные партии и документы",
+"about.l3": "Согласованные сроки",
+"about.badge": "Сырьё из «Дальварзин»",
+"prod.eyebrow": "Продукция",
+"prod.h2": "Три направления — одно качество",
+"prod.lead": "Каждая категория готовится на своей линии. Условия, цены и образцы — через менеджера.",
+"p1.h3": "Напитки из шиповника",
+"p1.p": "Напитки на основе натурального шиповника. Сахар и упаковка — по согласованию.",
+"p1.link": "Запросить условия",
+"p2.h3": "Сушёный шиповник",
+"p2.p": "Целый и измельчённый. Влажность и калибровка — по техническим условиям.",
+"p2.link": "Запросить условия",
+"p3.h3": "Сладости из джиды",
+"p3.p": "Традиционный рецепт, с шиповником и джидой. Подарочная и розничная упаковка.",
+"p3.link": "Запросить условия",
+"band.p": "Вкус, который даёт природа — без лишних добавок.",
+"partners.eyebrow": "Партнёры",
+"partners.h2": "С нами работают",
+"partners.lead": "Магазины, дистрибьюторы, HoReCa и другие партнёры — работаем вместе.",
+"how.eyebrow": "Сотрудничество",
+"how.h2": "Как мы работаем",
+"how.lead": "Четыре шага — от обращения до поставки. На каждом этапе менеджер на связи.",
+"s1.h": "Обращение",
+"s1.p": "Пишете в Telegram или звоните, называете объём и сроки.",
+"s2.h": "Предложение и образцы",
+"s2.p": "Отправляем цены, варианты упаковки и образцы.",
+"s3.h": "Договор",
+"s3.p": "Фиксируем объём, сроки и условия оплаты документом.",
+"s4.h": "Поставка",
+"s4.p": "Упаковываем партию и отправляем по согласованному адресу.",
+"shop.eyebrow": "Где купить",
+"shop.h2": "Купить",
+"shop.lead": "Официальные страницы для розничной покупки. Опт и экспорт — через менеджера.",
+"shop.1.p": "Официальный магазин: товары, цены, доставка.",
+"shop.2.p": "Продукция, новости и жизнь бренда.",
+"shop.3.p": "Канал и прямая связь с менеджером.",
+"shop.open": "Открыть",
+"c.eyebrow": "Контакты",
+"c.h2": "Связаться",
+"c.lead": "Офис и производство — Ташкент, Яшнабадский район.",
+"c.addr": "Адрес",
+"c.addr.v": "г. Ташкент, Яшнабадский район, махалля «Гузал», ул. Яккатол, 18",
+"c.phone": "Телефон",
+"c.mail": "E-mail",
+"c.hours": "Часы работы",
+"c.h.wd": "Пн–Пт",
+"c.h.wd1": "9:00–19:00",
+"c.h.sat": "Сб",
+"c.h.sat1": "10:00–16:00",
+"c.map": "Ташкент · Яккатол 18",
+"c.mapopen": "Яндекс Карты",
+"f.about": "Напитки из шиповника, сушёный шиповник и сладости из джиды. Произведено в Узбекистане.",
+"f.nav": "Разделы",
+"f.contacts": "Связь",
+"f.policy": "Политика конфиденциальности",
+"pol.h": "Политика конфиденциальности",
+"pol.p": "Сайт собирает только технические данные. Форм нет — запросы принимаются через Telegram, телефон или e-mail. Онлайн-чат (Jivo) использует cookie. Данные не передаются третьим лицам."
 },
-en:{
-"nav.about":"Company","nav.products":"Products","nav.how":"Partnership","nav.buy":"Where to buy","nav.contacts":"Contacts",
-"cta.manager":"Manager",
-"hero.eyebrow":"Uzbekistan · B2B","hero.h1":"Natural products from Uzbekistan",
-"hero.lead":"Rosehip drinks, dried rosehip and jida sweets. Raw material from the Dalvarzin forestry estate. Direct from the producer.",
-"hero.b1":"View products","hero.b2":"Telegram","hero.n1":"Tashkent, Yashnabad","hero.n2":"Made in Uzbekistan","img.sample":"Sample photo · Unsplash",
-"strip.1":"<b>Dalvarzin</b> — raw material source","strip.2":"<b>Three</b> product categories","strip.3":"<b>Export</b>-ready batches",
-"about.eyebrow":"About the company","about.h2":"Nature, purity and quality",
-"about.p1":"DJIDALI processes rosehip and makes finished goods. Raw material is harvested at the Dalvarzin forestry estate; processing and packing happen at our own facility.",
-"about.l1":"Short ingredient list, no additives","about.l2":"Stable batches and paperwork","about.l3":"Agreed timelines","about.badge":"Raw material from Dalvarzin",
-"prod.eyebrow":"Products","prod.h2":"Three lines — one quality","prod.lead":"Each category runs on its own line. Terms, prices and samples via the manager.",
-"p1.h3":"Rosehip drinks","p1.p":"Drinks based on natural rosehip. Sugar level and packaging by agreement.","p1.link":"Request terms",
-"p2.h3":"Dried rosehip","p2.p":"Whole and milled. Moisture and grading to specification.","p2.link":"Request terms",
-"p3.h3":"Jida sweets","p3.p":"Traditional recipe with rosehip and jida. Gift and retail packaging.","p3.link":"Request terms",
-"band.p":"Flavour given by nature — with nothing added.","partners.eyebrow":"Partners","partners.h2":"Who works with us","partners.lead":"Shops, distributors, HoReCa and other partners — we work together.",
-"how.eyebrow":"Partnership","how.h2":"How we work","how.lead":"Four steps from enquiry to delivery, with a manager in touch throughout.",
-"s1.h":"Enquiry","s1.p":"You write on Telegram or call, stating volume and timing.",
-"s2.h":"Offer and samples","s2.p":"We send prices, packaging options and samples.",
-"s3.h":"Agreement","s3.p":"Volume, timing and payment terms fixed in writing.",
-"s4.h":"Delivery","s4.p":"We pack the batch and ship to the agreed address.",
-"shop.eyebrow":"Where to buy","shop.h2":"Buy","shop.lead":"Official pages for retail. Wholesale and export enquiries go through the manager.",
-"shop.1.p":"Official shop: products, prices, delivery.","shop.2.p":"Products, news and brand life.","shop.3.p":"Channel and direct contact with the manager.","shop.open":"Open",
-"c.eyebrow":"Contacts","c.h2":"Get in touch","c.lead":"Office and production — Tashkent, Yashnabad district.",
-"c.addr":"Address","c.addr.v":"18 Yakkato‘l St, Guzal mahalla, Yashnabad district, Tashkent",
-"c.phone":"Phone","c.mail":"E-mail","c.hours":"Working hours","c.h.wd":"Mon–Fri","c.h.wd1":"9:00–19:00","c.h.sat":"Sat","c.h.sat1":"10:00–16:00",
-"c.map":"Tashkent · 18 Yakkato‘l","c.mapopen":"Yandex Maps",
-"f.about":"Rosehip drinks, dried rosehip and jida sweets. Made in Uzbekistan.",
-"f.nav":"Sections","f.contacts":"Contact","f.policy":"Privacy policy","chat.name":"DJIDALI · Manager","chat.status":"Online","chat.greet":"Hello! I can answer questions on products, prices and delivery.","chat.ph":"Write a message…","chat.hint":"Reply comes via Telegram","chat.tg":"Telegram",
-"pol.h":"Privacy policy","pol.p":"The site collects technical data only. There are no forms — enquiries come via Telegram, phone or e-mail. The online chat (Jivo) uses cookies. Data is not shared with third parties."
-}};
-
-const els=[...document.querySelectorAll('[data-i18n]')];
-const modal=document.getElementById('policyModal');
-const langBox=document.getElementById('lang');
-function setLang(l){
-  const d=T[l]||T.uz; let miss=[];
-  els.forEach(el=>{const k=el.getAttribute('data-i18n'); if(d[k]!==undefined) el.innerHTML=d[k]; else miss.push(k);});
-  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const k=el.getAttribute('data-i18n-ph'); if(d[k]!==undefined) el.setAttribute('placeholder',d[k]);});
-  if(miss.length) console.warn('missing i18n',l,miss);
-  document.getElementById('langCur').textContent=l.toUpperCase();
-  document.documentElement.lang=l;
-  document.querySelectorAll('#langList button').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
-  document.getElementById('yr').textContent=new Date().getFullYear();
+"en": {
+"nav.about": "Company",
+"nav.products": "Products",
+"nav.how": "Partnership",
+"nav.buy": "Where to buy",
+"nav.contacts": "Contacts",
+"cta.manager": "Manager",
+"hero.eyebrow": "Uzbekistan · B2B",
+"hero.h1": "Natural products from Uzbekistan",
+"hero.lead": "Rosehip drinks, dried rosehip and jida sweets. Raw material from the Dalvarzin forestry estate. Direct from the producer.",
+"hero.b1": "View products",
+"hero.b2": "Telegram",
+"hero.n1": "Tashkent, Yashnabad",
+"hero.n2": "Made in Uzbekistan",
+"img.sample": "Sample photo · Unsplash",
+"strip.1": "<b>Dalvarzin</b> — raw material source",
+"strip.2": "<b>Three</b> product categories",
+"strip.3": "<b>Export</b>-ready batches",
+"about.eyebrow": "About the company",
+"about.h2": "Nature, purity and quality",
+"about.p1": "DJIDALI processes rosehip and makes finished goods. Raw material is harvested at the Dalvarzin forestry estate; processing and packing happen at our own facility.",
+"about.l1": "Short ingredient list, no additives",
+"about.l2": "Stable batches and paperwork",
+"about.l3": "Agreed timelines",
+"about.badge": "Raw material from Dalvarzin",
+"prod.eyebrow": "Products",
+"prod.h2": "Three lines — one quality",
+"prod.lead": "Each category runs on its own line. Terms, prices and samples via the manager.",
+"p1.h3": "Rosehip drinks",
+"p1.p": "Drinks based on natural rosehip. Sugar level and packaging by agreement.",
+"p1.link": "Request terms",
+"p2.h3": "Dried rosehip",
+"p2.p": "Whole and milled. Moisture and grading to specification.",
+"p2.link": "Request terms",
+"p3.h3": "Jida sweets",
+"p3.p": "Traditional recipe with rosehip and jida. Gift and retail packaging.",
+"p3.link": "Request terms",
+"band.p": "Flavour given by nature — with nothing added.",
+"partners.eyebrow": "Partners",
+"partners.h2": "Who works with us",
+"partners.lead": "Shops, distributors, HoReCa and other partners — let’s work together.",
+"how.eyebrow": "Partnership",
+"how.h2": "How we work",
+"how.lead": "Four steps from enquiry to delivery, with a manager in touch throughout.",
+"s1.h": "Enquiry",
+"s1.p": "You write on Telegram or call, stating volume and timing.",
+"s2.h": "Offer and samples",
+"s2.p": "We send prices, packaging options and samples.",
+"s3.h": "Agreement",
+"s3.p": "Volume, timing and payment terms fixed in writing.",
+"s4.h": "Delivery",
+"s4.p": "We pack the batch and ship to the agreed address.",
+"shop.eyebrow": "Where to buy",
+"shop.h2": "Buy",
+"shop.lead": "Official pages for retail. Wholesale and export enquiries go through the manager.",
+"shop.1.p": "Official shop: products, prices, delivery.",
+"shop.2.p": "Products, news and brand life.",
+"shop.3.p": "Channel and direct contact with the manager.",
+"shop.open": "Open",
+"c.eyebrow": "Contacts",
+"c.h2": "Get in touch",
+"c.lead": "Office and production — Tashkent, Yashnabad district.",
+"c.addr": "Address",
+"c.addr.v": "18 Yakkato‘l St, Guzal mahalla, Yashnabad district, Tashkent",
+"c.phone": "Phone",
+"c.mail": "E-mail",
+"c.hours": "Working hours",
+"c.h.wd": "Mon–Fri",
+"c.h.wd1": "9:00–19:00",
+"c.h.sat": "Sat",
+"c.h.sat1": "10:00–16:00",
+"c.map": "Tashkent · 18 Yakkato‘l",
+"c.mapopen": "Yandex Maps",
+"f.about": "Rosehip drinks, dried rosehip and jida sweets. Made in Uzbekistan.",
+"f.nav": "Sections",
+"f.contacts": "Contact",
+"f.policy": "Privacy policy",
+"pol.h": "Privacy policy",
+"pol.p": "The site collects technical data only. There are no forms — enquiries come via Telegram, phone or e-mail. The online chat (Jivo) uses cookies. Data is not shared with third parties."
 }
-document.querySelectorAll('#langList button').forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.l);langBox.classList.remove('open');document.getElementById('langBtn').setAttribute('aria-expanded','false');}));
-document.getElementById('langBtn').addEventListener('click',e=>{e.stopPropagation();const o=langBox.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o);});
-document.addEventListener('click',()=>{langBox.classList.remove('open');document.getElementById('langBtn').setAttribute('aria-expanded','false');});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){langBox.classList.remove('open');modal.style.display='none';document.body.style.overflow='';}});
+};
+var META = {"uz": ["DJIDALI — O‘zbekistondan tabiiy mahsulot", "DJIDALI — na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. Xomashyo — «Dalvarzin» o‘rmon xo‘jaligidan. O‘zbekistonda ishlab chiqariladi."], "ru": ["DJIDALI — натуральная продукция из Узбекистана", "Напитки из шиповника, сушёный шиповник и сладости из джиды. Сырьё — из лесного хозяйства «Дальварзин». Произведено в Узбекистане."], "en": ["DJIDALI — natural products from Uzbekistan", "Rosehip drinks, dried rosehip and jida sweets. Raw material from the Dalvarzin forestry estate. Made in Uzbekistan."]};
+var els = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+var box = document.getElementById('lang'), btn = document.getElementById('langBtn'),
+    cur = document.getElementById('langCur'), modal = document.getElementById('policyModal');
+var nav = document.getElementById('nav'), burger = document.getElementById('burger');
+var mDesc = document.querySelector('meta[name="description"]');
 
-const nav=document.getElementById('nav'),burger=document.getElementById('burger');
-burger.addEventListener('click',()=>{nav.classList.toggle('open');burger.classList.toggle('on');});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.classList.remove('on');}));
+function setLang(l, save){
+  var d = T[l] || T.uz, miss = [];
+  els.forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if (d[k] !== undefined) el.innerHTML = d[k]; else miss.push(k);
+  });
+  if (miss.length) console.warn('i18n missing:', l, miss);
+  cur.textContent = l.toUpperCase();
+  document.documentElement.lang = l;
+  var opts = document.querySelectorAll('#langList button');
+  for (var i = 0; i < opts.length; i++){
+    var on = opts[i].getAttribute('data-l') === l;
+    opts[i].classList.toggle('on', on);
+    opts[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  if (META[l]){ document.title = META[l][0]; if (mDesc) mDesc.setAttribute('content', META[l][1]); }
+  if (save !== false){ try { localStorage.setItem('djidali-lang', l); } catch(e){} }
+}
 
-document.getElementById('policyOpen').addEventListener('click',()=>{modal.style.display='block';document.body.style.overflow='hidden';});
-document.getElementById('policyClose').addEventListener('click',()=>{modal.style.display='none';document.body.style.overflow='';});
-modal.addEventListener('click',e=>{if(e.target===modal){modal.style.display='none';document.body.style.overflow='';}});
-
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
-  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-}else{document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));}
-
-
-/* ---------- чат с менеджером ---------- */
-const chat=document.getElementById('chat'), chatBody=document.getElementById('chatBody');
-document.getElementById('chatBtn').addEventListener('click',()=>{
-  chat.classList.add('open');
-  document.getElementById('chatInput').focus();
+function closeLang(){
+  box.classList.remove('open');
+  btn.setAttribute('aria-expanded', 'false');
+}
+btn.addEventListener('click', function(e){
+  e.stopPropagation();
+  var open = box.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
-document.getElementById('chatClose').addEventListener('click',()=>chat.classList.remove('open'));
-document.getElementById('chatForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const inp=document.getElementById('chatInput');
-  const text=inp.value.trim();
-  if(!text) return;
-  const b=document.createElement('div');
-  b.className='msg me'; b.textContent=text;
-  chatBody.appendChild(b); chatBody.scrollTop=chatBody.scrollHeight;
-  inp.value='';
-  window.open('https://t.me/djidaliuz_manager?text='+encodeURIComponent(text),'_blank','noopener');
+document.querySelectorAll('#langList button').forEach(function(b){
+  b.addEventListener('click', function(){ setLang(b.getAttribute('data-l')); closeLang(); btn.focus(); });
 });
-/* подсказка о живом Jivo — см. комментарий в конце файла */
+document.addEventListener('click', function(){ closeLang(); });
 
-/* Главная страница — всегда узбекская. Выбор языка живёт только до перезагрузки. */
-setLang('uz');
+function closeNav(){ nav.classList.remove('open'); burger.classList.remove('on'); burger.setAttribute('aria-expanded','false'); }
+burger.addEventListener('click', function(){
+  var open = nav.classList.toggle('open');
+  burger.classList.toggle('on', open);
+  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeNav); });
+
+var openPolicy = document.getElementById('policyOpen'), closePolicy = document.getElementById('policyClose');
+if (openPolicy && modal && closePolicy){
+  var lastFocus = null;
+  function showModal(){
+    lastFocus = document.activeElement;
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    closePolicy.focus();
+  }
+  function hideModal(){
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  openPolicy.addEventListener('click', showModal);
+  closePolicy.addEventListener('click', hideModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) hideModal(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ hideModal(); closeLang(); closeNav(); }
+  });
+}
+
+var yr = document.getElementById('yr');
+if (yr) yr.textContent = new Date().getFullYear();
+
+/* появление блоков */
+var rv = document.querySelectorAll('.rv');
+if ('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+  rv.forEach(function(el){ io.observe(el); });
+  setTimeout(function(){ rv.forEach(function(el){ el.classList.add('in'); }); }, 1200);
+} else {
+  rv.forEach(function(el){ el.classList.add('in'); });
+}
+
+var saved = 'uz';
+try { saved = localStorage.getItem('djidali-lang') || 'uz'; } catch(e){}
+if (!T[saved]) saved = 'uz';
+setLang(saved, false);
+})();
 </script>
+
 <!-- ===== Jivo ===== -->
 <script src="//code.jivosite.com/widget/Jg9TTN2z0K" async></script>
-<script>
-  /* когда Jivo поднимется — прячем встроенную чат-панель, чтобы не было дубля */
-  (function () {
-    var n = 0;
-    var t = setInterval(function () {
-      if (window.jivo_api) {
-        clearInterval(t);
-        var c = document.getElementById('chat');
-        if (c) c.style.display = 'none';
-      }
-      if (++n > 60) clearInterval(t);
-    }, 500);
-  })();
-</script>
+
 </body>
 </html>

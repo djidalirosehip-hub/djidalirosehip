@@ -1,25 +1,38 @@
 # ============================================================
 #  DJIDALI — конфигурация Netlify
-#  Основной (канонический) домен: djidalirosehip.uz
-#  Остальные два домена подключаются в Domain management как
-#  domain aliases (иначе Netlify не отдаст для них сайт),
-#  а правила ниже превращают их в 301 на основной домен,
-#  чтобы поисковики не видели три копии.
-#  Если поменяете основной домен — правьте блок [build] и
-#  строки redirects ниже, и canonical в index.html.
+#  Канонический домен: djidalirosehip.uz
+#
+#  ВСЕ адреса сайта (6 хостов, 3 имени + www у каждого):
+#    - djidalirosehip.uz   <- канонический
+#    - djidalishipovnik.uz
+#    - djidalinamatak.uz
+#    - www.djidalirosehip.uz
+#    - www.djidalishipovnik.uz
+#    - www.djidalinamatak.uz
+#
+#  Всё, кроме канонического адреса, отдаётся 301-редиректом на него.
+#  НОВЫЙ ДОМЕН добавляется в два шага:
+#    1) дописать пару правил в конец блока "редиректы на канонический"
+#       (apex и www), скопировав существующую пару;
+#    2) в Netlify: Domain management -> Add a domain alias -> этот домен,
+#       затем прописать DNS (A 75.2.60.5 / CNAME <site>.netlify.app).
+#       Без шага 2 Netlify ответит "Site not found" — редирект не сработает.
+#  Если поменяете основной домен — правьте [build], редиректы ниже
+#  и canonical / og:url в index.html.
 # ============================================================
 
 [build]
   publish = "."
 
-# --- www основного домена -> без www ---
+# --- редиректы на канонический домен ---
+# www канонического домена -> без www
 [[redirects]]
   from = "https://www.djidalirosehip.uz/*"
   to = "https://djidalirosehip.uz/:splat"
   status = 301
   force = true
 
-# --- алиас 2: djidali + shipovnik ---
+# djidalishipovnik.uz
 [[redirects]]
   from = "https://djidalishipovnik.uz/*"
   to = "https://djidalirosehip.uz/:splat"
@@ -32,7 +45,7 @@
   status = 301
   force = true
 
-# --- алиас 3: djidali + namatak ---
+# djidalinamatak.uz
 [[redirects]]
   from = "https://djidalinamatak.uz/*"
   to = "https://djidalirosehip.uz/:splat"
