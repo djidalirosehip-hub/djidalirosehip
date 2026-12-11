@@ -1,0 +1,60 @@
+# ============================================================
+#  DJIDALI — конфигурация Netlify
+#  Основной (канонический) домен: djidalirosehip.uz
+#  Остальные два домена подключаются в Domain management как
+#  domain aliases (иначе Netlify не отдаст для них сайт),
+#  а правила ниже превращают их в 301 на основной домен,
+#  чтобы поисковики не видели три копии.
+#  Если поменяете основной домен — правьте блок [build] и
+#  строки redirects ниже, и canonical в index.html.
+# ============================================================
+
+[build]
+  publish = "."
+
+# --- www основного домена -> без www ---
+[[redirects]]
+  from = "https://www.djidalirosehip.uz/*"
+  to = "https://djidalirosehip.uz/:splat"
+  status = 301
+  force = true
+
+# --- алиас 2: djidali + shipovnik ---
+[[redirects]]
+  from = "https://djidalishipovnik.uz/*"
+  to = "https://djidalirosehip.uz/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.djidalishipovnik.uz/*"
+  to = "https://djidalirosehip.uz/:splat"
+  status = 301
+  force = true
+
+# --- алиас 3: djidali + namatak ---
+[[redirects]]
+  from = "https://djidalinamatak.uz/*"
+  to = "https://djidalirosehip.uz/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.djidalinamatak.uz/*"
+  to = "https://djidalirosehip.uz/:splat"
+  status = 301
+  force = true
+
+# --- кэш и заголовки ---
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
