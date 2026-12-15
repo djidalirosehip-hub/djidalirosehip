@@ -20,15 +20,37 @@ Publish directory: `.` (build buyrug'i kerak emas).
 ## Domenlar
 
 Asosiy (kanonik): **djidalirosehip.uz**
-Aliaslar (301 → asosiy): djidalishipovnik.uz, djidalinamatak.uz, shuningdek www variantlari.
+Sayt 6 ta hostda javob beradi (3 nom + har birida www):
 
-Netlify: Site settings → Domain management:
-1. `djidalirosehip.uz` — primary domain.
-2. Qolgan ikkitasini **Domain aliases** sifatida qo'shing (Domain management → Add domain alias).
-   Busiz Netlify bu hostlar uchun saytni umuman ko'rsatmaydi.
-   Hostlar ulangach `netlify.toml` dagi qoidalar 301 → asosiy domenga yo'naltiradi.
-3. har bir domen uchun HTTPS sertifikat avtomatik chiqadi (Let's Encrypt).
+| Host | Holat |
+|---|---|
+| djidalirosehip.uz | asosiy (canonical, canonical/og:url shu yerda) |
+| www.djidalirosehip.uz | 301 → asosiy |
+| djidalishipovnik.uz | 301 → asosiy |
+| www.djidalishipovnik.uz | 301 → asosiy |
+| djidalinamatak.uz | 301 → asosiy |
+| www.djidalinamatak.uz | 301 → asosiy |
+
+Netlify'da: asosiyni **primary domain** qilib qo'ying, qolgan 5 tasini **Domain
+aliases** sifatida qo'shing (Domain management → Add domain alias). Har bir host
+uchun DNS yozuvi va alohida SSL sertifikat kerak — Netlify ularni o'zi chiqaradi.
+Alias qo'shilmasa Netlify "Site not found" qaytaradi, `netlify.toml` dagi 301 ishlamaydi.
+Cheklov: Netlify bir saytga 50 tagacha alias tavsiya qiladi — 6 tasi bemalol.
+
+Yana bitta domen qo'shish (2 qadam):
+1. `netlify.toml` da "редиректы на канонический домен" blokiga apex va www uchun
+   ikkita `[[redirects]]` yozuvi qo'shiladi (mavjud juftlikni nusxalab).
+2. Netlify → Add domain alias → DNS (A 75.2.60.5 / CNAME <site>.netlify.app).
 
 DNS (registrator — webname.uz), tashqi DNS rejimida:
 - apex (`@`) → A `75.2.60.5`  (yoki ALIAS/ANAME → `apex-loadbalancer.netlify.com`)
 - `www` → CNAME → `<sayt>.netlify.app`
+
+### Cloudflare Pages (muqobil, bepul, badge yo'q)
+
+Netlify bepul tarifida "Powered by Netlify" badge ko'rsatiladi va uni yashirish
+faqat pullik tarifda mumkin. Agar badge kerak bo'lmasa — shu zip'ni
+Cloudflare Pages'ga yuklang: bepul, badge yo'q, cheklanmagan trafik,
+loyihaga 100 tagacha domen, bepul SSL. `_redirects` va `_headers` fayllari
+ikkala platformada ham ishlaydi, o'zgartirish shart emas.
+
