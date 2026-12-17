@@ -9,16 +9,18 @@
 <meta property="og:site_name" content="DJIDALI">
 <meta property="og:title" content="DJIDALI — натуральная продукция из Узбекистана">
 <meta property="og:description" content="Напитки из шиповника, сушёный шиповник и сладости из джиды. Сырьё из собственного лесного хозяйства. Произведено в Узбекистане.">
-<meta property="og:image" content="https://djidalirosehip.uz/assets/og.jpg">
+<meta property="og:image" content="https://djidalirosehip.uz/assets/og-ru.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="DJIDALI — O‘zbekistondan tabiiy mahsulot">
+<meta property="og:image:alt" content="DJIDALI — натуральная продукция из Узбекистана">
 <meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="uz_UZ">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DJIDALI — O‘zbekistondan tabiiy mahsulot">
-<meta name="twitter:description" content="Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar.">
-<meta name="twitter:image" content="https://djidalirosehip.uz/assets/og.jpg">
+<meta name="twitter:title" content="DJIDALI — натуральная продукция из Узбекистана">
+<meta name="twitter:description" content="Напитки из шиповника, сушёный шиповник и сладости из джиды.">
+<meta name="twitter:image" content="https://djidalirosehip.uz/assets/og-ru.jpg">
 <meta name="theme-color" content="#56612E">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -113,6 +115,7 @@
   /* ровно три размера */
   --s-label:11.5px;
   --s-head:clamp(26px,3.3vw,46px);
+  --s-sub:clamp(19px,1.7vw,24px);
   --s-body:16px;
 
   --max:1200px;
@@ -136,10 +139,12 @@ ul{padding:0;list-style:none}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
 
 /* ===== ТРИ РАЗМЕРА ===== */
-.h1,.h2,.h3{font-family:'Libre Bodoni','Playfair Display',Georgia,serif;font-weight:500;font-size:var(--s-head);line-height:1.1;letter-spacing:-.004em;text-rendering:optimizeLegibility}
+.h1,.h2{font-family:'Libre Bodoni','Playfair Display',Georgia,serif;font-weight:500;font-size:var(--s-head);line-height:1.1;letter-spacing:-.004em;text-rendering:optimizeLegibility;text-wrap:balance}
 .h1{color:var(--h1)}
 .h2{color:var(--h2)}
 .h3{color:var(--h1)}
+/* ===== ПОДЗАГОЛОВОК: один размер и одно начертание на весь сайт ===== */
+.h3,.prow h3,.pride-h,.step h3,.shop h3,.policy-body h3{font-family:'Libre Bodoni','Playfair Display',Georgia,serif;font-weight:500;font-size:var(--s-sub);line-height:1.16;letter-spacing:-.004em;text-rendering:optimizeLegibility;text-wrap:balance}
 .lbl{
   font-size:var(--s-label);letter-spacing:.17em;text-transform:uppercase;line-height:1.45;
   display:inline-flex;align-items:center;gap:9px;color:var(--brand);font-weight:500;
@@ -272,20 +277,20 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 /* манифест-полоса */
 .band{background:var(--sand);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .band-in{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding-top:46px;padding-bottom:46px}
-.band p{font-family:'Libre Bodoni','Playfair Display',serif;font-weight:500;font-size:var(--s-head);line-height:1.16;color:var(--wine);max-width:26ch;letter-spacing:-.004em}
+.band p{font-family:'Libre Bodoni','Playfair Display',serif;font-weight:500;font-size:var(--s-head);line-height:1.16;color:var(--wine);max-width:26ch;letter-spacing:-.004em;text-wrap:balance}
 .band-ic{display:flex;gap:24px;align-items:center;color:var(--wine);opacity:.55}
 .band-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1}
 
 /* шаги */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-top-color:var(--ink)}
-.step{padding:26px 22px 30px;border-right:1px solid var(--line);min-width:0;overflow-wrap:break-word;hyphens:auto}
+.step{padding:26px 22px 30px;border-right:1px solid var(--line);min-width:0;overflow-wrap:break-word}
 .step h3,.step p{overflow-wrap:break-word}
 .step p{line-height:1.65}
 .step:last-child{border-right:0}
 .step-ic{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--brand)}
 .step-ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.05;opacity:.55}
 .step-ic b{font-family:'Libre Bodoni','Playfair Display',serif;font-weight:400;font-size:var(--s-body);color:var(--sand)}
-.step h3{margin-top:18px;font-size:var(--s-body);font-family:'Onest',sans-serif;font-weight:600;letter-spacing:0;line-height:1.3}
+.step h3{margin-top:18px}
 .step p{margin-top:8px;color:var(--muted)}
 
 /* где купить */
@@ -296,7 +301,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .shop:hover .go{border-color:var(--cream);color:var(--cream)}
 .shop .top{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .shop .top svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.15;opacity:.55}
-.shop h3{font-size:var(--s-body);font-family:'Onest',sans-serif;font-weight:600;letter-spacing:0;line-height:1.3;color:var(--wine)}
+.shop h3{color:var(--wine)}
 .shop:hover h3{color:var(--cream)}
 .shop .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:var(--s-label);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
 .shop .go svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.4;transition:transform .2s}
@@ -525,7 +530,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .nav.open a{width:100%;padding:14px var(--pad);color:var(--ink);border-bottom:1px solid var(--line-soft)}
 }
 @media (max-width:760px){
-  :root{--pad:20px;--s-body:15.5px;--s-head:clamp(24px,7.6vw,34px)}
+  :root{--pad:20px;--s-body:15.5px;--s-head:clamp(24px,7.6vw,34px);--s-sub:clamp(18px,5.2vw,22px)}
   .sec{padding:56px 0}
   .hdr-in{height:62px;gap:12px}
   .hdr .logo{height:23px}
@@ -552,7 +557,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   .step{border-right:0;padding:18px 0 32px;width:100%;border-bottom:1px solid var(--line)}
   .step:last-child{border-bottom:0}
   .steps{border-bottom:0}
-  .step h3{font-size:var(--s-body)}
+  
   .sec-head>div,.sec-head>p,.hero-copy,.about-body,.prow-b,.contacts>div{min-width:0}
   .step:nth-child(3){border-bottom:1px solid var(--line)}
   .shops{grid-template-columns:1fr}
@@ -576,7 +581,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   .band-ic{gap:18px}
 }
 @media (max-width:380px){
-  :root{--s-head:clamp(22px,7vw,30px)}
+  :root{--s-head:clamp(22px,7vw,30px);--s-sub:clamp(17px,5vw,20px)}
   .hero-meta{display:none}
 }
 
@@ -802,24 +807,23 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .policy-card{max-width:660px;margin:5vh auto;background:var(--cream);border:1px solid var(--line);
   padding:34px;border-radius:24px;box-shadow:0 30px 70px rgba(28,26,22,.22)}
 .policy-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
-.policy-head .h3{margin:0;font-size:26px;line-height:1.08}
+.policy-head .h3{margin:0}
 #policyClose{border:1px solid var(--line);width:36px;height:36px;flex:none;display:flex;
   align-items:center;justify-content:center;border-radius:10px;background:transparent;cursor:pointer}
 #policyClose:hover{border-color:var(--ink)}
 .policy-meta{margin:12px 0 0;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .policy-body{margin-top:20px}
-.policy-body h3{font-family:'Onest',system-ui,sans-serif;font-size:15.5px;font-weight:600;
-  color:var(--ink);margin:20px 0 6px;letter-spacing:0}
+.policy-body h3{color:var(--ink);margin:20px 0 6px}
 .policy-body h3:first-child{margin-top:0}
-.policy-body p{margin:0;font-size:15px;line-height:1.62;color:var(--muted);font-family:'Onest',system-ui,sans-serif}
+.policy-body p{margin:0;font-size:var(--s-body);line-height:1.62;color:var(--muted);font-family:'Onest',system-ui,sans-serif}
 
 @media (max-width:760px){
   #policyModal{padding:10px}
   .policy-card{padding:22px 18px;margin:2vh auto;border-radius:18px}
-  .policy-head .h3{font-size:21px}
-  .policy-body h3{font-size:14.5px;margin-top:16px}
-  .policy-body p{font-size:14.5px;line-height:1.58}
-  .h1,.h2,.h3,.band p{overflow-wrap:break-word;hyphens:auto;max-width:100%}
+  
+  .policy-body h3{margin-top:16px}
+  .policy-body p{line-height:1.58}
+  .h1,.h2,.h3,.band p{overflow-wrap:break-word;hyphens:manual;max-width:100%}
   .hero h1,.sec-head h2,.sec-head>div{max-width:100%;min-width:0}
   .plog>a{min-height:126px !important;padding:18px 12px !important}
   .plog>a:nth-child(1) img{max-height:48px !important}
@@ -846,11 +850,10 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .about-body p+p{margin-top:14px}
 .about-body .h2{max-width:22ch}
 .pride{margin-top:26px;padding-top:22px;border-top:1px solid var(--line-soft)}
-.pride-h{font-family:'Libre Bodoni','Playfair Display',Georgia,serif;font-size:20px;font-weight:500;
-  color:var(--wine);line-height:1.2;letter-spacing:-.004em}
-.pride-lead{margin-top:10px;font-size:14px;color:var(--muted)}
+.pride-h{color:var(--wine)}
+.pride-lead{margin-top:10px;color:var(--muted)}
 .pride-list{list-style:none;margin:12px 0 0;display:grid;gap:8px}
-.pride-list li{position:relative;padding-left:20px;font-size:15px;line-height:1.5;color:var(--ink)}
+.pride-list li{position:relative;padding-left:20px;line-height:1.5;color:var(--ink)}
 .pride-list li::before{content:'';position:absolute;left:0;top:.62em;width:7px;height:7px;
   border-radius:50%;background:var(--wine);opacity:.65}
 
@@ -859,13 +862,13 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .philo{max-width:74ch}
 .philo .h2{max-width:24ch;margin-top:16px}
 .philo p{margin-top:16px;color:var(--muted);font-size:var(--s-body);line-height:1.66;max-width:68ch}
-.philo .philo-lead{margin-top:22px;color:var(--ink);font-size:18px;line-height:1.5}
+.philo .philo-lead{margin-top:22px;color:var(--ink);line-height:1.5}
 .philo-slogan{margin-top:30px !important;font-family:'Libre Bodoni','Playfair Display',Georgia,serif;
-  font-size:clamp(22px,2.6vw,34px);line-height:1.18;color:var(--wine) !important;letter-spacing:-.004em}
+  font-size:var(--s-head);line-height:1.18;color:var(--wine) !important;letter-spacing:-.004em}
 @media (max-width:760px){
-  .pride-h{font-size:18px}
-  .pride-list li{font-size:14.5px}
-  .philo .philo-lead{font-size:16px}
+  
+  
+  
 }
 
 /* ===== ФИЛОСОФИЯ: две колонки, без пустой правой половины ===== */
@@ -874,9 +877,9 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .philo-head .h2{margin-top:16px;max-width:20ch}
 .philo-text p{margin-top:0;color:var(--muted);font-size:var(--s-body);line-height:1.66;max-width:60ch}
 .philo-text p+p{margin-top:16px}
-.philo-text .philo-lead{color:var(--ink);font-size:19px;line-height:1.5;max-width:54ch}
+.philo-text .philo-lead{color:var(--ink);line-height:1.5;max-width:54ch}
 .philo-slogan{grid-column:1/-1;margin-top:40px !important;padding-top:26px;border-top:1px solid var(--line-soft);
-  font-family:'Libre Bodoni','Playfair Display',Georgia,serif;font-size:clamp(24px,3vw,40px);
+  font-family:'Libre Bodoni','Playfair Display',Georgia,serif;font-size:var(--s-head);
   line-height:1.14;color:var(--wine) !important;letter-spacing:-.004em;max-width:24ch}
 @media (max-width:1080px){
   .philo{grid-template-columns:1fr;gap:0}
@@ -891,12 +894,12 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .philo-sec .philo-head{grid-column:1;grid-row:1;position:sticky;top:96px}
 .philo-sec .philo-text{grid-column:2;grid-row:1;margin-top:0 !important}
 .philo-sec .philo-head .h2{margin-top:16px;max-width:20ch}
-.philo-sec .philo-lead{margin-top:22px;color:var(--ink);font-size:19px;line-height:1.48;max-width:52ch}
+.philo-sec .philo-lead{margin-top:22px;color:var(--ink);line-height:1.48;max-width:52ch}
 .philo-sec .philo-text p{margin-top:0;color:var(--muted);font-size:var(--s-body);line-height:1.66;max-width:58ch}
 .philo-sec .philo-text p+p{margin-top:18px}
 .philo-sec .philo-slogan{grid-column:1 / -1;grid-row:2;margin-top:44px !important;padding-top:26px;
   border-top:1px solid var(--line-soft);font-family:'Libre Bodoni','Playfair Display',Georgia,serif;
-  font-size:clamp(24px,3vw,40px);line-height:1.14;color:var(--wine) !important;letter-spacing:-.004em;max-width:26ch}
+  font-size:var(--s-head);line-height:1.14;color:var(--wine) !important;letter-spacing:-.004em;max-width:26ch}
 @media (max-width:1080px){
   .philo-sec .philo{grid-template-columns:1fr !important;column-gap:0}
   .philo-sec .philo-head{grid-column:1;grid-row:1;position:static}
@@ -909,8 +912,6 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   transition:border-color .2s,color .2s}
 .c-list dd a[data-i18n="c.addr.v"]:hover{border-bottom-color:var(--line);color:var(--wine)}
 .ftr ul a.ftr-addr{display:block;max-width:22ch;line-height:1.45}
-.map-foot a.map-addr{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
-.map-foot a.map-addr:hover{border-bottom-color:currentColor;color:var(--ink)}
 
 /* адрес: явный признак ссылки — тонкая стрелка внешнего перехода */
 .ftr ul a.ftr-addr::after,.c-list dd a[data-i18n="c.addr.v"]::after{
@@ -970,8 +971,8 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   .prow-b p{display:block;min-height:calc(4 * 1.58em)}
   .prow h3{min-height:calc(2 * 1.14em)}
 }
-.prow h3{font-size:clamp(20px,2.05vw,29px) !important;line-height:1.14 !important;letter-spacing:-.005em}
-@media (max-width:760px){.prow h3{font-size:24px !important}}
+
+@media (max-width:760px){}
 
 @media (max-width:1080px){
   .prow-b{grid-template-columns:minmax(0,1fr) !important}
@@ -980,12 +981,9 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 }
 
 /* ===== подпись карты: длинный адрес переносится, не обрезается ===== */
-.map-foot{align-items:center}
-.map-foot a.map-addr{flex:1 1 100%;min-width:0;white-space:normal !important;overflow-wrap:anywhere;line-height:1.45;text-align:left}
-.map-foot .btn-map,.map-foot>a:not(.map-addr){flex:0 0 auto}
+.map-foot{align-items:center}.map-foot .btn-map{flex:0 0 auto}
 @media (max-width:760px){
   .map-foot{flex-direction:column;align-items:flex-start;gap:10px}
-  .map-foot a.map-addr{font-size:11px;letter-spacing:.04em}
 }
 
 /* ===== единый стиль кнопок: прямоугольные со скруглением; заголовок без подчёркивания ===== */
@@ -999,8 +997,11 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .ftr ul a.ftr-addr::after,.c-list dd a[data-i18n="c.addr.v"]::after{content:none !important;display:none !important}
 .map-foot{justify-content:flex-end}
 #contacts .sec-head{grid-template-columns:1fr}
+html{-webkit-hyphens:manual;hyphens:manual}
+.skip{position:fixed;left:12px;top:-64px;z-index:120;padding:11px 16px;border-radius:12px;background:var(--wine);color:var(--cream);font:600 13px/1 'Onest',sans-serif;text-decoration:none;transition:top .18s}
+.skip:focus{top:12px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "DJIDALI", "url": "https://djidalirosehip.uz/", "logo": "https://djidalirosehip.uz/icon-512.png", "image": "https://djidalirosehip.uz/assets/og.jpg", "description": "Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. O‘zbekistonda ishlab chiqariladi.", "address": {"@type": "PostalAddress", "addressLocality": "Toshkent", "streetAddress": "Yakkato‘l ko‘chasi, 18", "addressCountry": "UZ"}, "telephone": "+998931118393", "email": "djidalirosehip@gmail.com", "sameAs": ["https://t.me/djidaliuz", "https://www.instagram.com/djidali.uz/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "DJIDALI", "url": "https://djidalirosehip.uz/", "logo": "https://djidalirosehip.uz/icon-512.png", "image": "https://djidalirosehip.uz/assets/og.jpg", "description": "Напитки из шиповника, сушёный шиповник и сладости из джиды. Произведено в Узбекистане.", "address": {"@type": "PostalAddress", "addressLocality": "Toshkent", "streetAddress": "Yakkato‘l ko‘chasi, 18", "addressCountry": "UZ"}, "telephone": "+998931118393", "email": "djidalirosehip@gmail.com", "sameAs": ["https://t.me/djidaliuz", "https://www.instagram.com/djidali.uz/"]}</script>
 
 
 
@@ -1011,6 +1012,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 <link rel="alternate" hreflang="x-default" href="https://djidalirosehip.uz/">
 </head>
 <body>
+<a class="skip" href="#top" data-i18n="a.skip">Перейти к содержимому</a>
 <header class="hdr">
   <div class="wrap hdr-in">
     <a href="#top" aria-label="DJIDALI"><img class="logo" src="../assets/logo-cream.png" alt="DJIDALI" width="693" height="290" decoding="async" loading="lazy"></a>
@@ -1028,9 +1030,9 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
           <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
         </button>
         <ul class="lang-list" role="listbox" id="langList">
-          <li><button type="button" role="option" data-l="uz" class="" aria-selected="false">O‘zbekcha <span class="code">UZ</span></button></li>
-          <li><button type="button" role="option" data-l="ru" aria-selected="true" class="on">Русский <span class="code">RU</span></button></li>
-          <li><button type="button" role="option" data-l="en" aria-selected="false">English <span class="code">EN</span></button></li>
+          <li><button type="button" role="option" data-l="uz" class="" aria-selected="false" lang="uz">O‘zbekcha <span class="code">UZ</span></button></li>
+          <li><button type="button" role="option" data-l="ru" aria-selected="true" class="on" lang="ru">Русский <span class="code">RU</span></button></li>
+          <li><button type="button" role="option" data-l="en" aria-selected="false" lang="en">English <span class="code">EN</span></button></li>
         </ul>
       </div>
       <a class="hdr-cta" href="https://t.me/djidaliuz_manager" target="_blank" rel="noopener">
@@ -1038,7 +1040,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   <path d="M21 16v2a4 4 0 0 1-4 4h-5"></path></svg>
         <span data-i18n="cta.manager">Связаться</span>
       </a>
-      <button type="button" class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+      <button type="button" class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -1070,7 +1072,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
         </div>
       </div>
       <figure class="hero-media">
-        <img src="../assets/hero.jpg" alt="Na’matak" width="1800" height="1250" decoding="async" fetchpriority="high">
+        <img src="../assets/hero.jpg" alt="Na’matak" width="1800" height="1250" loading="eager" decoding="async" fetchpriority="high">
       </figure>
     </div>
   </div>
@@ -1455,11 +1457,11 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   </div>
 </footer>
 
-<div id="policyModal" style="display:none;position:fixed;inset:0;z-index:95;background:rgba(28,26,22,.55);padding:20px;overflow:auto">
+<div id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle" aria-hidden="true" style="display:none;position:fixed;inset:0;z-index:95;background:rgba(28,26,22,.55);padding:20px;overflow:auto">
   <div class="policy-card">
     <div class="policy-head">
-      <h2 class="h3" data-i18n="pol.h">Политика конфиденциальности</h2>
-      <button type="button" id="policyClose" aria-label="Close">
+      <h2 class="h3" id="policyTitle" data-i18n="pol.h">Политика конфиденциальности</h2>
+      <button type="button" id="policyClose" aria-label="Закрыть">
         <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
       </button>
     </div>
@@ -1489,7 +1491,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 
 <script>
 (function(){
-var T = {"uz": {"nav.about": "Kompaniya", "nav.products": "Mahsulotlar", "nav.how": "Hamkorlik", "nav.buy": "Qayerdan olish", "nav.contacts": "Kontaktlar", "cta.manager": "Bog‘lanish", "hero.eyebrow": "O‘zbekistondan · B2B", "hero.h1": "O‘zbekistondan tabiiy mahsulot", "hero.lead": "Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. Xomashyo — o‘z o‘rmon xo‘jaligimizdan. To‘g‘ridan-to‘g‘ri ishlab chiqaruvchidan.", "hero.b1": "Mahsulotlarni ko‘rish", "hero.b2": "Telegram", "hero.n1": "Toshkent, Yashnobod", "hero.n2": "Made in Uzbekistan", "strip.1": "<b>21 gektar</b> o‘z plantatsiyalarimiz", "strip.2": "<b>Asosiy</b> tovar kategoriyalari", "strip.3": "<b>Eksportga</b> tayyor partiyalar", "about.eyebrow": "Kompaniya haqida", "about.h2": "O‘zimiz yetishtiramiz — o‘zimiz yaratamiz", "about.l1": "Qisqa tarkib, qo‘shimchalarsiz", "about.l2": "Barqaror partiyalar va hujjatlar", "about.l3": "Kelishilgan muddatlar", "about.badge": "«Dalvarzin» o‘rmon xo‘jaligi", "prod.eyebrow": "Mahsulotlar", "prod.h2": "Uch yo‘nalish — bitta sifat", "prod.lead": "Har bir toifa o‘z liniyasida tayyorlanadi. Shartlar, narxlar va namunalar — menejer orqali.", "p1.h3": "Na’matak ichimliklari", "p1.p": "O‘z plantatsiyalarimizda Laksa va Smit Ideal navlari yetishtiriladi. Hosil qo‘lda teriladi, saralanadi va quritiladi.", "p1.link": "Shartlarni so‘rash", "p2.h3": "Quritilgan na’matak", "p2.p": "Quritilgan na’matak — damlama va ichimlik uchun. Sun’iy bo‘yoq, aromatizator va konservantsiz.", "p2.link": "Shartlarni so‘rash", "p3.h3": "Jidadan shirinlik", "p3.p": "Chilon jidadan tayyorlangan sukatlar: tabiiy ta’m va ortiqcha qo‘shimchalarsiz yumshoq shirinlik.", "p3.link": "Shartlarni so‘rash", "band.p": "DJIDALI — biz yetishtirdik, g‘amxo‘rlik bilan yaratdik.", "partners.eyebrow": "Hamkorlar", "partners.h2": "Biz bilan ishlayotganlar", "partners.lead": "Do‘konlar, distribyutorlar, HoReCa va boshqa hamkorlar — birgalikda ishlaymiz.", "how.eyebrow": "Hamkorlik", "how.h2": "Qanday ishlaymiz", "how.lead": "To‘rt qadam — murojaatdan yetkazib berishgacha. Har bir bosqichda menejer aloqada.", "s1.h": "Murojaat", "s1.p": "Telegram yoki telefon orqali yozasiz, hajm va muddatlarni aytasiz.", "s2.h": "Taklif va namunalar", "s2.p": "Narxlar, qadoqlash variantlari va namunalarni yuboramiz.", "s3.h": "Shartnoma", "s3.p": "Hajm, muddat va to‘lov shartlarini hujjat bilan tasdiqlaymiz.", "s4.h": "Yetkazib berish", "s4.p": "Partiyani qadoqlaymiz va kelishilgan manzilga yuboramiz.", "shop.eyebrow": "Qayerdan olish", "shop.h2": "Sotib olish", "shop.lead": "Chakana xarid uchun rasmiy sahifalar. Ulgurji va eksport so‘rovlari — menejer orqali.", "shop.1.p": "Rasmiy do‘kon: mahsulotlar, narxlar, yetkazib berish.", "shop.2.p": "Mahsulotlar, yangiliklar va brend hayoti.", "shop.3.p": "Kanal va menejer bilan bevosita aloqa.", "shop.open": "Ochish", "c.eyebrow": "Kontaktlar", "c.h2": "Bog‘lanish", "c.addr": "Manzil", "c.addr.v": "Toshkent, Yashnobod tumani, «Go‘zal» mahallasi, Yakkato‘l ko‘chasi, 18", "c.phone": "Telefon", "c.mail": "E-mail", "c.hours": "Ish vaqti", "c.h.wd": "Dush–Jum", "c.h.wd1": "9:00–19:00", "c.h.sat": "Shan", "c.h.sat1": "10:00–16:00", "c.mapopen": "Yandex xaritada", "f.about": "Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. O‘zbekistonda ishlab chiqariladi.", "f.nav": "Bo‘limlar", "f.contacts": "Aloqa", "f.policy": "Maxfiylik siyosati", "pol.h": "Maxfiylik siyosati", "pol.upd": "Amal qilish sanasi: 2026-yil 15-dekabr", "pol.1t": "1. Umumiy ma’lumot", "pol.1b": "Ushbu siyosat DJIDALI (keyingi o‘rinlarda — «biz») tomonidan djidalirosehip.uz saytida shaxsiy ma’lumotlarga qanday munosabatda bo‘linishini tushuntiradi. Saytdan foydalanish orqali siz ushbu siyosat shartlariga rozilik bildirasiz. Siyosat O‘zbekiston Respublikasining «Shaxsiy ma’lumotlar to‘g‘risida»gi qonuni (O‘RQ-547) talablariga muvofiq tuzilgan.", "pol.2t": "2. Biz qanday ma’lumotlarni to‘plamaymiz", "pol.2b": "Saytda ro‘yxatdan o‘tish, ariza yuborish yoki xarid qilish uchun hech qanday forma yo‘q. Biz ism, familiya, telefon raqami, pasport yoki to‘lov ma’lumotlarini so‘ramaymiz va saqlamaymiz. Saytda shaxsiy kabinet, savat va to‘lov tizimi mavjud emas.", "pol.3t": "3. Onlayn-chat (Jivo)", "pol.3b": "Saytdagi onlayn-chat Jivo xizmati orqali ishlaydi. Jivo ham, saytning o‘zi ham shaxsiy ma’lumotlarni yig‘maydi va saqlamaydi: chat ism, telefon yoki e-mail so‘ramaydi, yozishmalar bazasi yuritilmaydi.", "pol.4t": "4. Cookie va texnik ma’lumotlar", "pol.4b": "Sayt tanlangan tilni faqat sizning brauzeringizda (localStorage) saqlaydi — bu ma’lumot serverga yuborilmaydi va uchinchi shaxslarga berilmaydi. Brauzer uni istalgan vaqtda tozalashi mumkin. Hosting provayderi (Netlify) sayt ishlashi uchun standart texnik jurnallarni qisqa muddat saqlaydi.", "pol.5t": "5. Uchinchi tomon havolalari", "pol.5b": "Saytdagi havolalar orqali Instagram, Telegram, Uzum Market yoki Yandex Xaritalar kabi tashqi xizmatlarga o‘tishingiz mumkin. Bu xizmatlarda o‘z maxfiylik siyosatlari amal qiladi — ularning ma’lumot yig‘ishini biz nazorat qilmaymiz.", "pol.6t": "6. Ma’lumotlarni saqlash va himoya", "pol.6b": "Biz o‘z serverimizda shaxsiy ma’lumotlar bazasini yuritmaymiz. Sayt statik bo‘lib, ma’lumotlar bazasi va shaxsiy kabinetsiz ishlaydi. Agar siz bizga Telegram, telefon yoki e-mail orqali murojaat qilsangiz, yozishma faqat shu so‘rovga javob berish uchun ishlatiladi va qonunchilikda belgilangan muddatdan ortiq saqlanmaydi.", "pol.7t": "7. Sizning huquqlaringiz", "pol.7b": "Siz o‘zingiz haqingizdagi ma’lumotlarga oid har qanday savol bilan murojaat qilishingiz, ularni o‘chirishni yoki tuzatishni so‘rashingiz mumkin. Murojaat uchun: djidalirosehip@gmail.com yoki +998 93 111 93 83. So‘rovga 10 ish kuni ichida javob beramiz.", "pol.8t": "8. Sayt materiallarining o‘zgarishi", "pol.8b": "Saytdagi barcha ma’lumotlar — mahsulot tavsifi, tarkib, qadoqlash, narxlar, rasmlar, hamkorlar ro‘yxati va aloqa ma’lumotlari — oldindan ogohlantirmasdan istalgan vaqtda o‘zgartirilishi, to‘ldirilishi yoki olib tashlanishi mumkin. Saytdagi ma’lumotlar taklif emas, balki umumiy tanishuv xarakteriga ega. Aniq shartlar (narx, hajm, muddat) har bir holatda alohida kelishiladi va hujjat bilan tasdiqlanadi.", "pol.9t": "9. Siyosatga o‘zgartirish kiritish", "pol.9b": "Biz ushbu siyosatni istalgan vaqtda yangilash huquqini saqlab qolamiz. Yangi tahrir saytda e’lon qilingan kundan kuchga kiradi. Saytdan foydalanishni davom ettirish yangilangan shartlarga rozilik bildirish deb hisoblanadi.", "about.up1": "DJIDALI — o‘zimiz yetishtirgan xomashyodan tabiiy mahsulot yaratamiz.", "about.up3": "Har bir bosqich — yetishtirishdan tayyor mahsulotgacha — nazoratimizda.", "pride.t": "Faxrimiz — o‘zimiz yetishtiramiz", "pride.lead": "Bugun mehnatimiz natijasi:", "pride.1": "Premium quritilgan na’matak.", "pride.2": "Na’matak ichimligi — shakarli va shakarsiz.", "pride.3": "Chilon jidadan sukatlar.", "ph.eyebrow": "Falsafa", "ph.h2": "Falsafamiz — tabiat, musaffolik va sifat", "ph.p1": "Tayyor mahsulot sifati u yetishtirilgan yerdan boshlanadi, deb ishonamiz.", "ph.p2": "Shu sababli xomashyoni o‘zimiz yetishtiramiz, hosilni qo‘lda yig‘amiz va har bir bosqichni nazorat qilamiz.", "ph.p3": "Tabiiylik — biz uchun mahsulot xususiyati emas, butun yo‘l davomida amal qiladigan tamoyil.", "ph.p4": "Maqsadimiz — tabiat bergan eng yaxshisini saqlash va sifatli mahsulotni hamma uchun ochiq qilish."}, "ru": {"nav.about": "Компания", "nav.products": "Продукция", "nav.how": "Сотрудничество", "nav.buy": "Где купить", "nav.contacts": "Контакты", "cta.manager": "Связаться", "hero.eyebrow": "Узбекистан · B2B", "hero.h1": "Натуральная продукция из Узбекистана", "hero.lead": "Напитки из шиповника, сушёный шиповник и сладости из джиды. Сырьё — из собственного лесного хозяйства. Напрямую от производителя.", "hero.b1": "Смотреть продукцию", "hero.b2": "Telegram", "hero.n1": "Ташкент, Яшнабад", "hero.n2": "Made in Uzbekistan", "strip.1": "<b>21 гектар</b> собственных плантаций", "strip.2": "<b>Ключевые</b> товарные категории", "strip.3": "<b>Партии</b>, готовые к экспорту", "about.eyebrow": "О компании", "about.h2": "Выращиваем сами — создаём сами", "about.l1": "Короткий состав, без добавок", "about.l2": "Стабильные партии и документы", "about.l3": "Согласованные сроки", "about.badge": "Лесное хозяйство «Дальварзин»", "prod.eyebrow": "Продукция", "prod.h2": "Три направления — одно качество", "prod.lead": "Каждая категория готовится на своей линии. Условия, цены и образцы — через менеджера.", "p1.h3": "Напитки из шиповника", "p1.p": "На собственных плантациях растут сорта Laksa и Smit Ideal. Урожай собирают вручную, отбирают и бережно сушат.", "p1.link": "Запросить условия", "p2.h3": "Сушёный шиповник", "p2.p": "Сушёный шиповник — для напитка и чая. Без красителей, ароматизаторов и консервантов.", "p2.link": "Запросить условия", "p3.h3": "Сладости из джиды", "p3.p": "Цукаты из чилон джиды: природный вкус, без лишних добавок.", "p3.link": "Запросить условия", "band.p": "DJIDALI — выращено нами, создано с заботой.", "partners.eyebrow": "Партнёры", "partners.h2": "С нами работают", "partners.lead": "Магазины, дистрибьюторы, HoReCa и другие партнёры — работаем вместе.", "how.eyebrow": "Сотрудничество", "how.h2": "Как мы работаем", "how.lead": "Четыре шага — от обращения до поставки. На каждом этапе менеджер на связи.", "s1.h": "Обращение", "s1.p": "Пишете в Telegram или звоните, называете объём и сроки.", "s2.h": "Предложение и образцы", "s2.p": "Отправляем цены, варианты упаковки и образцы.", "s3.h": "Договор", "s3.p": "Фиксируем объём, сроки и условия оплаты документом.", "s4.h": "Поставка", "s4.p": "Упаковываем партию и отправляем по согласованному адресу.", "shop.eyebrow": "Где купить", "shop.h2": "Купить", "shop.lead": "Официальные страницы для розничной покупки. Оптовые продажи и экспорт — через менеджера.", "shop.1.p": "Официальный магазин: товары, цены, доставка.", "shop.2.p": "Продукция, новости и жизнь бренда.", "shop.3.p": "Канал и прямая связь с менеджером.", "shop.open": "Открыть", "c.eyebrow": "Контакты", "c.h2": "Связаться", "c.addr": "Адрес", "c.addr.v": "г. Ташкент, Яшнабадский район, махалля «Гузал», ул. Яккатол, 18", "c.phone": "Телефон", "c.mail": "E-mail", "c.hours": "Часы работы", "c.h.wd": "Пн–Пт", "c.h.wd1": "9:00–19:00", "c.h.sat": "Сб", "c.h.sat1": "10:00–16:00", "c.mapopen": "Яндекс Карты", "f.about": "Напитки из шиповника, сушёный шиповник и сладости из джиды. Произведено в Узбекистане.", "f.nav": "Разделы", "f.contacts": "Связь", "f.policy": "Политика конфиденциальности", "pol.h": "Политика конфиденциальности", "pol.upd": "Дата вступления в силу: 15 декабря 2026 года", "pol.1t": "1. Общие сведения", "pol.1b": "Настоящая политика объясняет, как DJIDALI (далее — «мы») обращается с персональными данными на сайте djidalirosehip.uz. Используя сайт, вы соглашаетесь с условиями этой политики. Политика составлена в соответствии с требованиями Закона Республики Узбекистан «О персональных данных» (ЗРУ-547).", "pol.2t": "2. Какие данные мы не собираем", "pol.2b": "На сайте нет ни одной формы регистрации, заявки или оформления заказа. Мы не запрашиваем и не храним имя, телефон, паспортные данные или платёжную информацию. На сайте нет личного кабинета, корзины и системы оплаты.", "pol.3t": "3. Онлайн-чат (Jivo)", "pol.3b": "Онлайн-чат на сайте работает через сервис Jivo. Как и весь сайт, Jivo не собирает и не хранит персональные данные: чат не запрашивает имя, телефон или e-mail, база переписок не ведётся.", "pol.4t": "4. Cookie и технические данные", "pol.4b": "Сайт сохраняет выбранный язык только в вашем браузере (localStorage) — эти данные не отправляются на сервер и не передаются третьим лицам. Браузер может очистить их в любой момент. Хостинг-провайдер (Netlify) хранит стандартные технические журналы короткий срок — это необходимо для работы сайта.", "pol.5t": "5. Ссылки на сторонние сервисы", "pol.5b": "По ссылкам на сайте вы можете перейти на внешние сервисы — Instagram, Telegram, Uzum Market, Яндекс.Карты. Там действуют их собственные политики конфиденциальности, и мы не контролируем сбор данных этими сервисами.", "pol.6t": "6. Хранение и защита данных", "pol.6b": "Мы не ведём базу персональных данных на своём сервере. Сайт статический — без базы данных и личных кабинетов. Если вы обращаетесь к нам через Telegram, по телефону или e-mail, переписка используется только для ответа на ваше обращение и не хранится дольше, чем требуется по законодательству.", "pol.7t": "7. Ваши права", "pol.7b": "Вы можете обратиться с любым вопросом о своих данных, попросить их удалить или исправить. Для обращения: djidalirosehip@gmail.com или +998 93 111 93 83. Отвечаем в течение 10 рабочих дней.", "pol.8t": "8. Изменение материалов сайта", "pol.8b": "Все сведения на сайте — описание продукции, состав, упаковка, цены, фотографии, список партнёров и контактные данные — могут быть изменены, дополнены или удалены в любое время без предварительного уведомления. Информация на сайте носит ознакомительный характер и не является публичной офертой. Точные условия (цена, объём, сроки) согласуются отдельно в каждом случае и подтверждаются документами.", "pol.9t": "9. Изменения в политике", "pol.9b": "Мы вправе обновлять эту политику в любое время. Новая редакция вступает в силу с момента публикации на сайте. Продолжение использования сайта считается согласием с обновлёнными условиями.", "about.up1": "DJIDALI — натуральная продукция из сырья, которое мы выращиваем сами.", "about.up3": "Каждый этап — от выращивания до готового продукта — под нашим контролем.", "pride.t": "Наша гордость — то, что мы выращиваем сами", "pride.lead": "Сегодня результатом нашего труда стали:", "pride.1": "Сушёный шиповник премиум-класса.", "pride.2": "Напиток из шиповника — с сахаром и без.", "pride.3": "Цукаты из чилон джиды.", "ph.eyebrow": "Философия", "ph.h2": "Наша философия — природа, чистота и качество", "ph.p1": "Мы верим, что качество готового продукта начинается с земли, на которой он выращен.", "ph.p2": "Поэтому сырьё мы выращиваем сами, урожай собираем вручную и контролируем каждый этап.", "ph.p3": "Натуральность для нас — не свойство продукта, а принцип всего пути его создания.", "ph.p4": "Наша цель — сохранить лучшее от природы и сделать качественный продукт доступным каждому."}, "en": {"nav.about": "Company", "nav.products": "Products", "nav.how": "Partnership", "nav.buy": "Where to buy", "nav.contacts": "Contacts", "cta.manager": "Contact", "hero.eyebrow": "Uzbekistan · B2B", "hero.h1": "Natural products from Uzbekistan", "hero.lead": "Rosehip drinks, dried rosehip and jida sweets. Raw material from our own forestry estate. Direct from the producer.", "hero.b1": "View products", "hero.b2": "Telegram", "hero.n1": "Tashkent, Yashnabad", "hero.n2": "Made in Uzbekistan", "strip.1": "<b>21 hectares</b> of own plantations", "strip.2": "<b>Key</b> product categories", "strip.3": "<b>Export</b>-ready batches", "about.eyebrow": "About the company", "about.h2": "We grow it ourselves — we make it ourselves", "about.l1": "Short ingredient list, no additives", "about.l2": "Stable batches and paperwork", "about.l3": "Agreed timelines", "about.badge": "Dalvarzin forestry estate", "prod.eyebrow": "Products", "prod.h2": "Three lines — one quality", "prod.lead": "Each category runs on its own line. Terms, prices and samples via the manager.", "p1.h3": "Rosehip drinks", "p1.p": "Laksa and Smit Ideal varieties grow on our own plantations. The crop is picked by hand, graded and gently dried.", "p1.link": "Request terms", "p2.h3": "Dried rosehip", "p2.p": "Dried rosehip for drinks and infusions. No colours, flavourings or preservatives.", "p2.link": "Request terms", "p3.h3": "Jida sweets", "p3.p": "Candied chilon jida: natural flavour, no unnecessary additives.", "p3.link": "Request terms", "band.p": "DJIDALI — grown by us, made with care.", "partners.eyebrow": "Partners", "partners.h2": "Who works with us", "partners.lead": "Shops, distributors, HoReCa and other partners — let’s work together.", "how.eyebrow": "Partnership", "how.h2": "How we work", "how.lead": "Four steps from enquiry to delivery, with a manager in touch throughout.", "s1.h": "Enquiry", "s1.p": "You write on Telegram or call, stating volume and timing.", "s2.h": "Offer and samples", "s2.p": "We send prices, packaging options and samples.", "s3.h": "Agreement", "s3.p": "Volume, timing and payment terms fixed in writing.", "s4.h": "Delivery", "s4.p": "We pack the batch and ship to the agreed address.", "shop.eyebrow": "Where to buy", "shop.h2": "Buy", "shop.lead": "Official pages for retail. Wholesale and export enquiries go through the manager.", "shop.1.p": "Official shop: products, prices, delivery.", "shop.2.p": "Products, news and brand life.", "shop.3.p": "Channel and direct contact with the manager.", "shop.open": "Open", "c.eyebrow": "Contacts", "c.h2": "Get in touch", "c.addr": "Address", "c.addr.v": "18 Yakkato‘l St, Guzal mahalla, Yashnabad district, Tashkent", "c.phone": "Phone", "c.mail": "E-mail", "c.hours": "Working hours", "c.h.wd": "Mon–Fri", "c.h.wd1": "9:00–19:00", "c.h.sat": "Sat", "c.h.sat1": "10:00–16:00", "c.mapopen": "Yandex Maps", "f.about": "Rosehip drinks, dried rosehip and jida sweets. Made in Uzbekistan.", "f.nav": "Sections", "f.contacts": "Contact", "f.policy": "Privacy policy", "pol.h": "Privacy policy", "pol.upd": "Effective date: 15 December 2026", "pol.1t": "1. General", "pol.1b": "This policy explains how DJIDALI (referred to as “we”) handles personal data on djidalirosehip.uz. By using the site you agree to the terms of this policy. The policy is drawn up in line with the Law of the Republic of Uzbekistan “On personal data” (ZRU-547).", "pol.2t": "2. What we do not collect", "pol.2b": "The site has no registration, enquiry or checkout forms. We do not ask for or store your name, phone number, passport or payment details. There is no account area, shopping cart or payment system on the site.", "pol.3t": "3. Online chat (Jivo)", "pol.3b": "The site chat runs on the Jivo service. Like the rest of the site, Jivo does not collect or store personal data: the chat does not ask for a name, phone or e-mail, and no conversation database is kept.", "pol.4t": "4. Cookies and technical data", "pol.4b": "The site stores your chosen language only in your own browser (localStorage) — that data is never sent to a server or shared with third parties. Your browser can clear it at any time. The hosting provider (Netlify) keeps standard technical logs for a short period, which is required for the site to operate.", "pol.5t": "5. Third-party links", "pol.5b": "Links on the site may take you to external services — Instagram, Telegram, Uzum Market, Yandex Maps. Their own privacy policies apply there, and we do not control how those services collect data.", "pol.6t": "6. Storage and protection", "pol.6b": "We keep no personal data database on our server. The site is static — no database, no account area. If you contact us via Telegram, phone or e-mail, the conversation is used only to answer your enquiry and is not kept longer than the law requires.", "pol.7t": "7. Your rights", "pol.7b": "You may ask any question about your data and request that it be deleted or corrected. Contact: djidalirosehip@gmail.com or +998 93 111 93 83. We reply within 10 business days.", "pol.8t": "8. Changes to site content", "pol.8b": "All information on the site — product descriptions, ingredients, packaging, prices, photographs, the partner list and contact details — may be changed, added to or removed at any time without prior notice. The information is for general reference and is not a public offer. Exact terms (price, volume, timing) are agreed individually in each case and confirmed in writing.", "pol.9t": "9. Changes to this policy", "pol.9b": "We may update this policy at any time. A new version takes effect when published on the site. Continued use of the site is taken as acceptance of the updated terms.", "about.up1": "DJIDALI makes natural products from raw material we grow ourselves.", "about.up3": "Every stage — from growing to the finished product — is under our control.", "pride.t": "Our pride is that we grow it ourselves", "pride.lead": "Today our work has produced:", "pride.1": "Premium dried rosehip.", "pride.2": "Rosehip drink — sweetened and unsweetened.", "pride.3": "Candied chilon jida.", "ph.eyebrow": "Philosophy", "ph.h2": "Our philosophy — nature, purity and quality", "ph.p1": "We believe the quality of a finished product begins with the land it was grown on.", "ph.p2": "So we grow the raw material ourselves, harvest by hand and control every stage.", "ph.p3": "Naturalness is not a product feature for us but a principle of the whole journey.", "ph.p4": "Our goal is to keep the best nature gives and make quality products available to everyone."}};
+var T = {"uz": {"nav.about": "Kompaniya", "nav.products": "Mahsulotlar", "nav.how": "Hamkorlik", "nav.buy": "Qayerdan olish", "nav.contacts": "Kontaktlar", "cta.manager": "Bog‘lanish", "hero.eyebrow": "O‘zbekistondan · B2B", "hero.h1": "O‘zbekistondan tabiiy mahsulot", "hero.lead": "Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. Xomashyo — o‘z o‘rmon xo‘jaligimizdan. To‘g‘ridan-to‘g‘ri ishlab chiqaruvchidan.", "hero.b1": "Mahsulotlarni ko‘rish", "hero.b2": "Telegram", "hero.n1": "Toshkent, Yashnobod", "hero.n2": "Made in Uzbekistan", "strip.1": "<b>21 gektar</b> o‘z plantatsiyalarimiz", "strip.2": "<b>Asosiy</b> tovar kategoriyalari", "strip.3": "<b>Eksportga</b> tayyor partiyalar", "about.eyebrow": "Kompaniya haqida", "about.h2": "O‘zimiz yetishtiramiz — o‘zimiz yaratamiz", "about.l1": "Qisqa tarkib, qo‘shimchalarsiz", "about.l2": "Barqaror partiyalar va hujjatlar", "about.l3": "Kelishilgan muddatlar", "about.badge": "«Dalvarzin» o‘rmon xo‘jaligi", "prod.eyebrow": "Mahsulotlar", "prod.h2": "Uch yo‘nalish — bitta sifat", "prod.lead": "Har bir toifa o‘z liniyasida tayyorlanadi. Shartlar, narxlar va namunalar — menejer orqali.", "p1.h3": "Na’matak ichimliklari", "p1.p": "O‘z plantatsiyalarimizda Laksa va Smit Ideal navlari yetishtiriladi. Hosil qo‘lda teriladi, saralanadi va quritiladi.", "p1.link": "Shartlarni so‘rash", "p2.h3": "Quritilgan na’matak", "p2.p": "Quritilgan na’matak — damlama va ichimlik uchun. Sun’iy bo‘yoq, aromatizator va konservantsiz.", "p2.link": "Shartlarni so‘rash", "p3.h3": "Jidadan shirinlik", "p3.p": "Chilon jidadan tayyorlangan sukatlar: tabiiy ta’m va ortiqcha qo‘shimchalarsiz yumshoq shirinlik.", "p3.link": "Shartlarni so‘rash", "band.p": "DJIDALI — biz yetishtirdik, g‘amxo‘rlik bilan yaratdik.", "partners.eyebrow": "Hamkorlar", "partners.h2": "Biz bilan ishlayotganlar", "partners.lead": "Do‘konlar, distribyutorlar, HoReCa va boshqa hamkorlar — birgalikda ishlaymiz.", "how.eyebrow": "Hamkorlik", "how.h2": "Qanday ishlaymiz", "how.lead": "To‘rt qadam — murojaatdan yetkazib berishgacha. Har bir bosqichda menejer aloqada.", "s1.h": "Murojaat", "s1.p": "Telegram yoki telefon orqali yozasiz, hajm va muddatlarni aytasiz.", "s2.h": "Taklif va namunalar", "s2.p": "Narxlar, qadoqlash variantlari va namunalarni yuboramiz.", "s3.h": "Shartnoma", "s3.p": "Hajm, muddat va to‘lov shartlarini hujjat bilan tasdiqlaymiz.", "s4.h": "Yetkazib berish", "s4.p": "Partiyani qadoqlaymiz va kelishilgan manzilga yuboramiz.", "shop.eyebrow": "Qayerdan olish", "shop.h2": "Sotib olish", "shop.lead": "Chakana xarid uchun rasmiy sahifalar. Ulgurji va eksport so‘rovlari — menejer orqali.", "shop.1.p": "Rasmiy do‘kon: mahsulotlar, narxlar, yetkazib berish.", "shop.2.p": "Mahsulotlar, yangiliklar va brend hayoti.", "shop.3.p": "Kanal va menejer bilan bevosita aloqa.", "shop.open": "Ochish", "c.eyebrow": "Kontaktlar", "c.h2": "Bog‘lanish", "c.addr": "Manzil", "c.addr.v": "Toshkent, Yashnobod tumani, «Go‘zal» mahallasi, Yakkato‘l ko‘chasi, 18", "c.phone": "Telefon", "c.mail": "E-mail", "c.hours": "Ish vaqti", "c.h.wd": "Dush–Jum", "c.h.wd1": "9:00–19:00", "c.h.sat": "Shan", "c.h.sat1": "10:00–16:00", "c.mapopen": "Yandex xaritada", "f.about": "Na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. O‘zbekistonda ishlab chiqariladi.", "f.nav": "Bo‘limlar", "f.contacts": "Aloqa", "f.policy": "Maxfiylik siyosati", "pol.h": "Maxfiylik siyosati", "pol.upd": "Amal qilish sanasi: 2026-yil 15-dekabr", "pol.1t": "1. Umumiy ma’lumot", "pol.1b": "Ushbu siyosat DJIDALI (keyingi o‘rinlarda — «biz») tomonidan djidalirosehip.uz saytida shaxsiy ma’lumotlarga qanday munosabatda bo‘linishini tushuntiradi. Saytdan foydalanish orqali siz ushbu siyosat shartlariga rozilik bildirasiz. Siyosat O‘zbekiston Respublikasining «Shaxsiy ma’lumotlar to‘g‘risida»gi qonuni (O‘RQ-547) talablariga muvofiq tuzilgan.", "pol.2t": "2. Biz qanday ma’lumotlarni to‘plamaymiz", "pol.2b": "Saytda ro‘yxatdan o‘tish, ariza yuborish yoki xarid qilish uchun hech qanday forma yo‘q. Biz ism, familiya, telefon raqami, pasport yoki to‘lov ma’lumotlarini so‘ramaymiz va saqlamaymiz. Saytda shaxsiy kabinet, savat va to‘lov tizimi mavjud emas.", "pol.3t": "3. Onlayn-chat (Jivo)", "pol.3b": "Saytdagi onlayn-chat Jivo xizmati orqali ishlaydi. Jivo ham, saytning o‘zi ham shaxsiy ma’lumotlarni yig‘maydi va saqlamaydi: chat ism, telefon yoki e-mail so‘ramaydi, yozishmalar bazasi yuritilmaydi.", "pol.4t": "4. Cookie va texnik ma’lumotlar", "pol.4b": "Sayt tanlangan tilni faqat sizning brauzeringizda (localStorage) saqlaydi — bu ma’lumot serverga yuborilmaydi va uchinchi shaxslarga berilmaydi. Brauzer uni istalgan vaqtda tozalashi mumkin. Hosting provayderi (Netlify) sayt ishlashi uchun standart texnik jurnallarni qisqa muddat saqlaydi.", "pol.5t": "5. Uchinchi tomon havolalari", "pol.5b": "Saytdagi havolalar orqali Instagram, Telegram, Uzum Market yoki Yandex Xaritalar kabi tashqi xizmatlarga o‘tishingiz mumkin. Bu xizmatlarda o‘z maxfiylik siyosatlari amal qiladi — ularning ma’lumot yig‘ishini biz nazorat qilmaymiz.", "pol.6t": "6. Ma’lumotlarni saqlash va himoya", "pol.6b": "Biz o‘z serverimizda shaxsiy ma’lumotlar bazasini yuritmaymiz. Sayt statik bo‘lib, ma’lumotlar bazasi va shaxsiy kabinetsiz ishlaydi. Agar siz bizga Telegram, telefon yoki e-mail orqali murojaat qilsangiz, yozishma faqat shu so‘rovga javob berish uchun ishlatiladi va qonunchilikda belgilangan muddatdan ortiq saqlanmaydi.", "pol.7t": "7. Sizning huquqlaringiz", "pol.7b": "Siz o‘zingiz haqingizdagi ma’lumotlarga oid har qanday savol bilan murojaat qilishingiz, ularni o‘chirishni yoki tuzatishni so‘rashingiz mumkin. Murojaat uchun: djidalirosehip@gmail.com yoki +998 93 111 93 83. So‘rovga 10 ish kuni ichida javob beramiz.", "pol.8t": "8. Sayt materiallarining o‘zgarishi", "pol.8b": "Saytdagi barcha ma’lumotlar — mahsulot tavsifi, tarkib, qadoqlash, narxlar, rasmlar, hamkorlar ro‘yxati va aloqa ma’lumotlari — oldindan ogohlantirmasdan istalgan vaqtda o‘zgartirilishi, to‘ldirilishi yoki olib tashlanishi mumkin. Saytdagi ma’lumotlar taklif emas, balki umumiy tanishuv xarakteriga ega. Aniq shartlar (narx, hajm, muddat) har bir holatda alohida kelishiladi va hujjat bilan tasdiqlanadi.", "pol.9t": "9. Siyosatga o‘zgartirish kiritish", "pol.9b": "Biz ushbu siyosatni istalgan vaqtda yangilash huquqini saqlab qolamiz. Yangi tahrir saytda e’lon qilingan kundan kuchga kiradi. Saytdan foydalanishni davom ettirish yangilangan shartlarga rozilik bildirish deb hisoblanadi.", "about.up1": "DJIDALI — o‘zimiz yetishtirgan xomashyodan tabiiy mahsulot yaratamiz.", "about.up3": "Har bir bosqich — yetishtirishdan tayyor mahsulotgacha — nazoratimizda.", "pride.t": "Faxrimiz — o‘zimiz yetishtiramiz", "pride.lead": "Bugun mehnatimiz natijasi:", "pride.1": "Premium quritilgan na’matak.", "pride.2": "Na’matak ichimligi — shakarli va shakarsiz.", "pride.3": "Chilon jidadan sukatlar.", "ph.eyebrow": "Falsafa", "ph.h2": "Falsafamiz — tabiat, musaffolik va sifat", "ph.p1": "Tayyor mahsulot sifati u yetishtirilgan yerdan boshlanadi, deb ishonamiz.", "ph.p2": "Shu sababli xomashyoni o‘zimiz yetishtiramiz, hosilni qo‘lda yig‘amiz va har bir bosqichni nazorat qilamiz.", "ph.p3": "Tabiiylik — biz uchun mahsulot xususiyati emas, butun yo‘l davomida amal qiladigan tamoyil.", "ph.p4": "Maqsadimiz — tabiat bergan eng yaxshisini saqlash va sifatli mahsulotni hamma uchun ochiq qilish.", "a.skip": "Asosiy qismga o‘tish"}, "ru": {"nav.about": "Компания", "nav.products": "Продукция", "nav.how": "Сотрудничество", "nav.buy": "Где купить", "nav.contacts": "Контакты", "cta.manager": "Связаться", "hero.eyebrow": "Узбекистан · B2B", "hero.h1": "Натуральная продукция из Узбекистана", "hero.lead": "Напитки из шиповника, сушёный шиповник и сладости из джиды. Сырьё — из собственного лесного хозяйства. Напрямую от производителя.", "hero.b1": "Смотреть продукцию", "hero.b2": "Telegram", "hero.n1": "Ташкент, Яшнабад", "hero.n2": "Made in Uzbekistan", "strip.1": "<b>21 гектар</b> собственных плантаций", "strip.2": "<b>Ключевые</b> товарные категории", "strip.3": "<b>Партии</b>, готовые к экспорту", "about.eyebrow": "О компании", "about.h2": "Выращиваем сами — создаём сами", "about.l1": "Короткий состав, без добавок", "about.l2": "Стабильные партии и документы", "about.l3": "Согласованные сроки", "about.badge": "Лесное хозяйство «Дальварзин»", "prod.eyebrow": "Продукция", "prod.h2": "Три направления — одно качество", "prod.lead": "Каждая категория готовится на своей линии. Условия, цены и образцы — через менеджера.", "p1.h3": "Напитки из шиповника", "p1.p": "На собственных плантациях растут сорта Laksa и Smit Ideal. Урожай собирают вручную, отбирают и бережно сушат.", "p1.link": "Запросить условия", "p2.h3": "Сушёный шиповник", "p2.p": "Сушёный шиповник — для напитка и чая. Без красителей, ароматизаторов и консервантов.", "p2.link": "Запросить условия", "p3.h3": "Сладости из джиды", "p3.p": "Цукаты из чилон джиды: природный вкус, без лишних добавок.", "p3.link": "Запросить условия", "band.p": "DJIDALI — выращено нами, создано с заботой.", "partners.eyebrow": "Партнёры", "partners.h2": "С нами работают", "partners.lead": "Магазины, дистрибьюторы, HoReCa и другие партнёры — работаем вместе.", "how.eyebrow": "Сотрудничество", "how.h2": "Как мы работаем", "how.lead": "Четыре шага — от обращения до поставки. На каждом этапе менеджер на связи.", "s1.h": "Обращение", "s1.p": "Пишете в Telegram или звоните, называете объём и сроки.", "s2.h": "Предложение и образцы", "s2.p": "Отправляем цены, варианты упаковки и образцы.", "s3.h": "Договор", "s3.p": "Фиксируем объём, сроки и условия оплаты документом.", "s4.h": "Поставка", "s4.p": "Упаковываем партию и отправляем по согласованному адресу.", "shop.eyebrow": "Где купить", "shop.h2": "Купить", "shop.lead": "Официальные страницы для розничной покупки. Оптовые продажи и экспорт — через менеджера.", "shop.1.p": "Официальный магазин: товары, цены, доставка.", "shop.2.p": "Продукция, новости и жизнь бренда.", "shop.3.p": "Канал и прямая связь с менеджером.", "shop.open": "Открыть", "c.eyebrow": "Контакты", "c.h2": "Связаться", "c.addr": "Адрес", "c.addr.v": "г. Ташкент, Яшнабадский район, махалля «Гузал», ул. Яккатол, 18", "c.phone": "Телефон", "c.mail": "E-mail", "c.hours": "Часы работы", "c.h.wd": "Пн–Пт", "c.h.wd1": "9:00–19:00", "c.h.sat": "Сб", "c.h.sat1": "10:00–16:00", "c.mapopen": "Яндекс Карты", "f.about": "Напитки из шиповника, сушёный шиповник и сладости из джиды. Произведено в Узбекистане.", "f.nav": "Разделы", "f.contacts": "Связь", "f.policy": "Политика конфиденциальности", "pol.h": "Политика конфиденциальности", "pol.upd": "Дата вступления в силу: 15 декабря 2026 года", "pol.1t": "1. Общие сведения", "pol.1b": "Настоящая политика объясняет, как DJIDALI (далее — «мы») обращается с персональными данными на сайте djidalirosehip.uz. Используя сайт, вы соглашаетесь с условиями этой политики. Политика составлена в соответствии с требованиями Закона Республики Узбекистан «О персональных данных» (ЗРУ-547).", "pol.2t": "2. Какие данные мы не собираем", "pol.2b": "На сайте нет ни одной формы регистрации, заявки или оформления заказа. Мы не запрашиваем и не храним имя, телефон, паспортные данные или платёжную информацию. На сайте нет личного кабинета, корзины и системы оплаты.", "pol.3t": "3. Онлайн-чат (Jivo)", "pol.3b": "Онлайн-чат на сайте работает через сервис Jivo. Как и весь сайт, Jivo не собирает и не хранит персональные данные: чат не запрашивает имя, телефон или e-mail, база переписок не ведётся.", "pol.4t": "4. Cookie и технические данные", "pol.4b": "Сайт сохраняет выбранный язык только в вашем браузере (localStorage) — эти данные не отправляются на сервер и не передаются третьим лицам. Браузер может очистить их в любой момент. Хостинг-провайдер (Netlify) хранит стандартные технические журналы короткий срок — это необходимо для работы сайта.", "pol.5t": "5. Ссылки на сторонние сервисы", "pol.5b": "По ссылкам на сайте вы можете перейти на внешние сервисы — Instagram, Telegram, Uzum Market, Яндекс.Карты. Там действуют их собственные политики конфиденциальности, и мы не контролируем сбор данных этими сервисами.", "pol.6t": "6. Хранение и защита данных", "pol.6b": "Мы не ведём базу персональных данных на своём сервере. Сайт статический — без базы данных и личных кабинетов. Если вы обращаетесь к нам через Telegram, по телефону или e-mail, переписка используется только для ответа на ваше обращение и не хранится дольше, чем требуется по законодательству.", "pol.7t": "7. Ваши права", "pol.7b": "Вы можете обратиться с любым вопросом о своих данных, попросить их удалить или исправить. Для обращения: djidalirosehip@gmail.com или +998 93 111 93 83. Отвечаем в течение 10 рабочих дней.", "pol.8t": "8. Изменение материалов сайта", "pol.8b": "Все сведения на сайте — описание продукции, состав, упаковка, цены, фотографии, список партнёров и контактные данные — могут быть изменены, дополнены или удалены в любое время без предварительного уведомления. Информация на сайте носит ознакомительный характер и не является публичной офертой. Точные условия (цена, объём, сроки) согласуются отдельно в каждом случае и подтверждаются документами.", "pol.9t": "9. Изменения в политике", "pol.9b": "Мы вправе обновлять эту политику в любое время. Новая редакция вступает в силу с момента публикации на сайте. Продолжение использования сайта считается согласием с обновлёнными условиями.", "about.up1": "DJIDALI — натуральная продукция из сырья, которое мы выращиваем сами.", "about.up3": "Каждый этап — от выращивания до готового продукта — под нашим контролем.", "pride.t": "Наша гордость — то, что мы выращиваем сами", "pride.lead": "Сегодня результатом нашего труда стали:", "pride.1": "Сушёный шиповник премиум-класса.", "pride.2": "Напиток из шиповника — с сахаром и без.", "pride.3": "Цукаты из чилон джиды.", "ph.eyebrow": "Философия", "ph.h2": "Наша философия — природа, чистота и качество", "ph.p1": "Мы верим, что качество готового продукта начинается с земли, на которой он выращен.", "ph.p2": "Поэтому сырьё мы выращиваем сами, урожай собираем вручную и контролируем каждый этап.", "ph.p3": "Натуральность для нас — не свойство продукта, а принцип всего пути его создания.", "ph.p4": "Наша цель — сохранить лучшее от природы и сделать качественный продукт доступным каждому.", "a.skip": "Перейти к содержимому"}, "en": {"nav.about": "Company", "nav.products": "Products", "nav.how": "Partnership", "nav.buy": "Where to buy", "nav.contacts": "Contacts", "cta.manager": "Contact", "hero.eyebrow": "Uzbekistan · B2B", "hero.h1": "Natural products from Uzbekistan", "hero.lead": "Rosehip drinks, dried rosehip and jida sweets. Raw material from our own forestry estate. Direct from the producer.", "hero.b1": "View products", "hero.b2": "Telegram", "hero.n1": "Tashkent, Yashnabad", "hero.n2": "Made in Uzbekistan", "strip.1": "<b>21 hectares</b> of own plantations", "strip.2": "<b>Key</b> product categories", "strip.3": "<b>Export</b>-ready batches", "about.eyebrow": "About the company", "about.h2": "We grow it ourselves — we make it ourselves", "about.l1": "Short ingredient list, no additives", "about.l2": "Stable batches and paperwork", "about.l3": "Agreed timelines", "about.badge": "Dalvarzin forestry estate", "prod.eyebrow": "Products", "prod.h2": "Three lines — one quality", "prod.lead": "Each category runs on its own line. Terms, prices and samples via the manager.", "p1.h3": "Rosehip drinks", "p1.p": "Laksa and Smit Ideal varieties grow on our own plantations. The crop is picked by hand, graded and gently dried.", "p1.link": "Request terms", "p2.h3": "Dried rosehip", "p2.p": "Dried rosehip for drinks and infusions. No colours, flavourings or preservatives.", "p2.link": "Request terms", "p3.h3": "Jida sweets", "p3.p": "Candied chilon jida: natural flavour, no unnecessary additives.", "p3.link": "Request terms", "band.p": "DJIDALI — grown by us, made with care.", "partners.eyebrow": "Partners", "partners.h2": "Who works with us", "partners.lead": "Shops, distributors, HoReCa and other partners — let’s work together.", "how.eyebrow": "Partnership", "how.h2": "How we work", "how.lead": "Four steps from enquiry to delivery, with a manager in touch throughout.", "s1.h": "Enquiry", "s1.p": "You write on Telegram or call, stating volume and timing.", "s2.h": "Offer and samples", "s2.p": "We send prices, packaging options and samples.", "s3.h": "Agreement", "s3.p": "Volume, timing and payment terms fixed in writing.", "s4.h": "Delivery", "s4.p": "We pack the batch and ship to the agreed address.", "shop.eyebrow": "Where to buy", "shop.h2": "Buy", "shop.lead": "Official pages for retail. Wholesale and export enquiries go through the manager.", "shop.1.p": "Official shop: products, prices, delivery.", "shop.2.p": "Products, news and brand life.", "shop.3.p": "Channel and direct contact with the manager.", "shop.open": "Open", "c.eyebrow": "Contacts", "c.h2": "Get in touch", "c.addr": "Address", "c.addr.v": "18 Yakkato‘l St, Guzal mahalla, Yashnabad district, Tashkent", "c.phone": "Phone", "c.mail": "E-mail", "c.hours": "Working hours", "c.h.wd": "Mon–Fri", "c.h.wd1": "9:00–19:00", "c.h.sat": "Sat", "c.h.sat1": "10:00–16:00", "c.mapopen": "Yandex Maps", "f.about": "Rosehip drinks, dried rosehip and jida sweets. Made in Uzbekistan.", "f.nav": "Sections", "f.contacts": "Contact", "f.policy": "Privacy policy", "pol.h": "Privacy policy", "pol.upd": "Effective date: 15 December 2026", "pol.1t": "1. General", "pol.1b": "This policy explains how DJIDALI (referred to as “we”) handles personal data on djidalirosehip.uz. By using the site you agree to the terms of this policy. The policy is drawn up in line with the Law of the Republic of Uzbekistan “On personal data” (ZRU-547).", "pol.2t": "2. What we do not collect", "pol.2b": "The site has no registration, enquiry or checkout forms. We do not ask for or store your name, phone number, passport or payment details. There is no account area, shopping cart or payment system on the site.", "pol.3t": "3. Online chat (Jivo)", "pol.3b": "The site chat runs on the Jivo service. Like the rest of the site, Jivo does not collect or store personal data: the chat does not ask for a name, phone or e-mail, and no conversation database is kept.", "pol.4t": "4. Cookies and technical data", "pol.4b": "The site stores your chosen language only in your own browser (localStorage) — that data is never sent to a server or shared with third parties. Your browser can clear it at any time. The hosting provider (Netlify) keeps standard technical logs for a short period, which is required for the site to operate.", "pol.5t": "5. Third-party links", "pol.5b": "Links on the site may take you to external services — Instagram, Telegram, Uzum Market, Yandex Maps. Their own privacy policies apply there, and we do not control how those services collect data.", "pol.6t": "6. Storage and protection", "pol.6b": "We keep no personal data database on our server. The site is static — no database, no account area. If you contact us via Telegram, phone or e-mail, the conversation is used only to answer your enquiry and is not kept longer than the law requires.", "pol.7t": "7. Your rights", "pol.7b": "You may ask any question about your data and request that it be deleted or corrected. Contact: djidalirosehip@gmail.com or +998 93 111 93 83. We reply within 10 business days.", "pol.8t": "8. Changes to site content", "pol.8b": "All information on the site — product descriptions, ingredients, packaging, prices, photographs, the partner list and contact details — may be changed, added to or removed at any time without prior notice. The information is for general reference and is not a public offer. Exact terms (price, volume, timing) are agreed individually in each case and confirmed in writing.", "pol.9t": "9. Changes to this policy", "pol.9b": "We may update this policy at any time. A new version takes effect when published on the site. Continued use of the site is taken as acceptance of the updated terms.", "about.up1": "DJIDALI makes natural products from raw material we grow ourselves.", "about.up3": "Every stage — from growing to the finished product — is under our control.", "pride.t": "Our pride is that we grow it ourselves", "pride.lead": "Today our work has produced:", "pride.1": "Premium dried rosehip.", "pride.2": "Rosehip drink — sweetened and unsweetened.", "pride.3": "Candied chilon jida.", "ph.eyebrow": "Philosophy", "ph.h2": "Our philosophy — nature, purity and quality", "ph.p1": "We believe the quality of a finished product begins with the land it was grown on.", "ph.p2": "So we grow the raw material ourselves, harvest by hand and control every stage.", "ph.p3": "Naturalness is not a product feature for us but a principle of the whole journey.", "ph.p4": "Our goal is to keep the best nature gives and make quality products available to everyone.", "a.skip": "Skip to content"}};
 var META = {"uz": ["DJIDALI — O‘zbekistondan tabiiy mahsulot", "DJIDALI — na’matak ichimliklari, quritilgan na’matak va jidadan shirinliklar. O‘z o‘rmon xo‘jaligimiz xomashyosi. O‘zbekistonda ishlab chiqariladi."], "ru": ["DJIDALI — натуральная продукция из Узбекистана", "Напитки из шиповника, сушёный шиповник и сладости из джиды. Сырьё из собственного лесного хозяйства. Произведено в Узбекистане."], "en": ["DJIDALI — natural products from Uzbekistan", "Rosehip drinks, dried rosehip and jida sweets. Raw material from our own forestry estate. Made in Uzbekistan."]};
 var els = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
 var box = document.getElementById('lang'), btn = document.getElementById('langBtn'),
@@ -1543,12 +1545,12 @@ if (openPolicy && modal && closePolicy){
   var lastFocus = null;
   function showModal(){
     lastFocus = document.activeElement;
-    modal.style.display = 'block';
+    modal.style.display = 'block'; modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     closePolicy.focus();
   }
   function hideModal(){
-    modal.style.display = 'none';
+    modal.style.display = 'none'; modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
