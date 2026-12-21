@@ -8,10 +8,11 @@ Bir sahifali landing. Statik, build talab qilmaydi.
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`
 - `404.html`, `robots.txt`, `netlify.toml`
 
-## Jivo ulash
-`index.html` faylida Jivo widget kodi ulangan:
-`<script src="//code.jivosite.com/widget/Jg9TTN2z0K" async>`.
-Jivo yuklangach, ichki chat paneli avtomatik yashiriladi.
+## Menejer tugmasi (Telegram)
+Har bir sahifada o‘ng pastki burchakda «Menejerga yozish» tugmasi bor: foydalanuvchi matn yozadi,
+«Telegramda yuborish» bosganda `https://t.me/djidaliuz_manager?text=<matn>` ochiladi — xabar
+Telegramda oldindan to‘ldirilgan holda chiqadi. Kod `index.html` ichida (`#mgr`, `.mgr-*`),
+matnlar — i18n lug‘atidagi `mgr.*` kalitlarida. Jivo olib tashlangan.
 
 ## Deploy
 Netlify: bu papkani app.netlify.com/drop ga tashlang yoki reponi ulang.
