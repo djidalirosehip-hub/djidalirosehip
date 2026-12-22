@@ -155,10 +155,9 @@ ul{padding:0;list-style:none}
   display:inline-flex;align-items:center;gap:9px;color:var(--brand);font-weight:500;
 }
 .lbl svg{width:13px;height:13px;flex:none;stroke:currentColor;fill:none;stroke-width:1.15;opacity:.75}
-p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
+p,li,dd,dt{font-size:var(--s-body)}
 .lead{color:var(--muted)}
 .muted{color:var(--muted)}
-.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
 
 /* ===== КНОПКИ ===== */
 .btn{
@@ -279,13 +278,6 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .prow:hover .go{border-color:var(--wine);color:var(--wine)}
 .prow:hover .go svg{transform:translateX(3px)}
 
-/* манифест-полоса */
-.band{background:var(--sand);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.band-in{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding-top:46px;padding-bottom:46px}
-.band p{font-family:'Libre Bodoni','Playfair Display',serif;font-weight:500;font-size:var(--s-head);line-height:1.16;color:var(--wine);max-width:26ch;letter-spacing:-.004em;text-wrap:balance}
-.band-ic{display:flex;gap:24px;align-items:center;color:var(--wine);opacity:.55}
-.band-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1}
-
 /* шаги */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-top-color:var(--ink)}
 .step{padding:26px 22px 30px;border-right:1px solid var(--line);min-width:0;overflow-wrap:break-word}
@@ -321,7 +313,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .c-row dt{font-size:var(--s-label);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
 .c-row dd a{border-bottom:1px solid transparent}
 .c-row dd a:hover{border-color:var(--brand)}
-.tbd{color:var(--muted);border:1px dashed var(--line);padding:1px 9px;display:inline-block;font-size:var(--s-body)}
+
 .hrs{display:grid;gap:1px}
 .hrs b{font-weight:500;color:var(--ink)}
 .socials{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
@@ -345,42 +337,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .ftr-bot{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--muted);flex-wrap:wrap}
 .ftr-bot button{border-bottom:1px solid var(--line);font-size:var(--s-body)}
 
-/* плавающая кнопка */
-.chat{position:fixed;right:20px;bottom:20px;z-index:78;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.chat-btn{width:54px;height:54px;background:var(--brand);color:var(--cream);border:1px solid var(--brand-d);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 6px 18px rgba(28,26,22,.16);transition:background .18s}
-.chat-btn:hover{background:var(--brand-d)}
-.chat-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.3}
-.chat-btn .dot{position:absolute;top:8px;right:8px;width:7px;height:7px;background:#9CD06A;display:block}
-.chat-panel{
-  width:352px;max-width:calc(100vw - 32px);background:var(--cream);border:1px solid var(--ink);
-  box-shadow:0 18px 44px rgba(28,26,22,.2);display:none;flex-direction:column;
-}
 .chat.open .chat-panel{display:flex}
-.chat-head{background:var(--brand);color:var(--cream);padding:13px 14px;display:flex;align-items:center;gap:11px}
-.chat-av{width:34px;height:34px;border:1px solid rgba(244,237,224,.45);display:flex;align-items:center;justify-content:center;font-family:'Libre Bodoni','Playfair Display',serif;font-size:var(--s-body);flex:none}
-.chat-id{display:grid;gap:1px;flex:1;min-width:0}
-.chat-id b{font-weight:500;font-size:var(--s-body);line-height:1.25}
-.chat-id span{font-size:var(--s-label);letter-spacing:.1em;text-transform:uppercase;color:rgba(244,237,224,.7);display:flex;align-items:center;gap:6px}
-.chat-id span i{width:5px;height:5px;background:#9CD06A;display:block;flex:none}
-.chat-x{width:30px;height:30px;border:1px solid rgba(244,237,224,.4);display:flex;align-items:center;justify-content:center;flex:none}
-.chat-x:hover{background:rgba(244,237,224,.14)}
-.chat-x svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6}
-.chat-body{padding:16px 14px;display:flex;flex-direction:column;gap:9px;max-height:268px;overflow:auto}
-.msg{background:var(--cream-2);border:1px solid var(--line-soft);padding:10px 12px;max-width:88%;align-self:flex-start;line-height:1.55}
-.msg.me{align-self:flex-end;background:var(--brand);border-color:var(--brand);color:var(--cream)}
-.chat-form{border-top:1px solid var(--line);display:flex;align-items:stretch}
-.chat-form input{
-  flex:1;min-width:0;border:0;background:transparent;padding:13px 14px;color:var(--ink);
-  font-family:inherit;font-size:var(--s-body);outline:none;
-}
-.chat-form input::placeholder{color:var(--muted);opacity:.75}
-.chat-form button{width:50px;background:var(--brand);color:var(--cream);display:flex;align-items:center;justify-content:center;flex:none}
-.chat-form button:hover{background:var(--brand-d)}
-.chat-form button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.4}
-.chat-foot{border-top:1px solid var(--line-soft);padding:9px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.chat-foot span{font-size:var(--s-label);letter-spacing:.06em;color:var(--muted)}
-.chat-foot a{font-size:var(--s-label);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--ink);display:inline-flex;align-items:center;gap:5px}
-.chat-foot svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.5}
 
 .plog{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .plog a{
@@ -397,7 +354,6 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .plog a:hover img{filter:none;opacity:1}
 @media (max-width:1080px){.plog{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.plog{grid-template-columns:1fr 1fr;gap:12px}.plog a{min-height:104px;padding:16px 12px}.plog img{max-height:38px}}
-
 
 /* ===== ROUNDED SKIN · Organic Modern / Bento (16–24px) ===== */
 @supports (border-radius: 1px){
@@ -462,11 +418,10 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   .policy-card{border-radius:24px}
 }
 @media (max-width:760px){
-  .band-in{padding:34px 24px 38px}
+  
   .c-row{padding:16px 18px}
   .step{padding:22px 20px 26px}
 }
-
 
 /* ===== выравнивание контента в скруглённых панелях ===== */
 .sec-alt{background:transparent;position:relative;z-index:0;margin:0;border-radius:0}
@@ -475,11 +430,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   background:var(--cream-2);border-radius:32px;
 }
 .sec-alt>.wrap{position:relative;z-index:1}
-.band{background:transparent;position:relative;z-index:0;margin:0;border-radius:0}
-.band::before{
-  content:"";position:absolute;top:0;bottom:0;left:20px;right:20px;
-  background:var(--sand);border-radius:32px;
-}
+
 .band>.wrap{position:relative;z-index:1}
 .hero{border-radius:0 0 28px 28px;overflow:hidden}
 .hero-media{margin:30px 0;border-radius:24px;align-self:stretch}
@@ -495,7 +446,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .socials{gap:10px}
 .map-foot{padding:14px 22px}
 @media (max-width:760px){
-  .sec-alt::before,.band::before{left:0;right:0;border-radius:24px}
+  .sec-alt::before{left:0;right:0;border-radius:24px}
   .hero-media{margin:0;border-radius:20px}
   .prow-b{padding:22px 20px}
   .c-row{padding:16px 18px}
@@ -504,7 +455,6 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 }
 
 /* появление при скролле */
-
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;transition-delay:0s !important}.prow:hover .prow-img img,.prow:hover .go svg,.shop:hover .go svg{transform:none !important}}
 
@@ -572,18 +522,18 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   .c-row dd{grid-column:2}
   .c-row>svg{grid-row:1;grid-column:1;margin-top:4px}
   .map iframe{height:320px}
-  .chat{right:10px;bottom:10px;left:10px;align-items:stretch}
-  .chat-btn{width:44px;height:44px;align-self:flex-end}
-  .chat-btn svg{width:18px;height:18px}
+  
+  
+  
   .hero-media .tag,.about-media figcaption{max-width:calc(100% - 58px)}
-  .chat-panel{width:100%;max-width:none;max-height:72svh}
-  .chat-body{max-height:none;flex:1}
-  .chat-foot{padding-bottom:12px}
+  
+  
+  
   .ftr{padding:38px 0 84px}
   .ftr-bot{flex-direction:column;gap:6px}
-  .band-ic{gap:18px}
-  .band-ic svg{width:20px;height:20px}
-  .band-ic{gap:18px}
+  
+  
+  
 }
 @media (max-width:380px){
   :root{--s-head:clamp(22px,7vw,30px);--s-sub:clamp(17px,5vw,20px)}
@@ -591,7 +541,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 }
 
 /* ===== страховка: контент не липнет к краям на любых ширинах ===== */
-.steps,.plog,.shops,.cards,.contacts,.about,.sec-head{max-width:100%;min-width:0}
+.steps,.plog,.shops,.contacts,.about,.sec-head{max-width:100%;min-width:0}
 .step{padding-left:26px;padding-right:26px}
 @media (max-width:1080px){
   .steps{grid-template-columns:1fr 1fr;gap:14px}
@@ -604,15 +554,15 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 }
 
 /* ===== панели выровнены по сетке контейнера ===== */
-.sec-alt::before,.band::before{left:var(--pad);right:var(--pad)}
+.sec-alt::before{left:var(--pad);right:var(--pad)}
 .sec-alt>.wrap,.band>.wrap{
   padding-left:calc(var(--pad) + 26px);
   padding-right:calc(var(--pad) + 26px);
 }
 @media (max-width:760px){
-  .sec-alt::before,.band::before{left:14px;right:14px;border-radius:22px}
+  .sec-alt::before{left:14px;right:14px;border-radius:22px}
   .sec-alt>.wrap,.band>.wrap{padding-left:calc(var(--pad) + 16px);padding-right:calc(var(--pad) + 16px)}
-  .band-in{padding-top:30px;padding-bottom:34px}
+  
 }
 
 /* ===== стена партнёров: финальные правила ===== */
@@ -655,16 +605,11 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 
 /* 1) снять ВСЕ декоративные линии: границы секций, разделители строк,
       подчёркивания в футере, линии у бэндов и подписей к фото */
-.hdr,.hero,.facts,.band,.steps,.band::before,.sec-alt::before,
-.c-row,.c-row:first-child,.c-row:last-child,
-.map-foot,.ftr,.ftr-bot,.facts-in>div+div,.prow-img,.nav.open,.nav.open a,
-.about-media figcaption,.hero-media .tag,.step,.steps .step:nth-child(1),
-.steps .step:nth-child(2),.steps .step:nth-child(3){
+.hdr,.hero,.facts,.steps,.sec-alt::before,.c-row,.c-row:first-child,.c-row:last-child,.map-foot,.ftr,.ftr-bot,.facts-in>div+div,.prow-img,.nav.open,.nav.open a,.about-media figcaption,.hero-media .tag,.step,.steps .step:nth-child(1),.steps .step:nth-child(2),.steps .step:nth-child(3){
   border:0 !important}
 
 /* 2) контур — только у настоящих блоков, один цвет и одна толщина */
-.hero-media,.about-media,.prow,.shop,.c-list,.map,.plog>a,.socials a,
-.step,.lang-list,.chat-panel{
+.hero-media,.about-media,.prow,.shop,.c-list,.map,.plog>a,.socials a,.step,.lang-list{
   border:var(--bw) solid var(--line) !important}
 .plog>a:hover{border-color:rgba(86,97,46,.6) !important}
 .shop:hover{border-color:var(--brand) !important}
@@ -746,7 +691,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .badge-src svg{width:15px;height:15px;stroke-width:1.35}
 .prow-b .head svg{width:22px;height:22px;stroke-width:1.15;opacity:.7}
 .prow .go svg{width:13px;height:13px;stroke-width:1.7}
-.band-ic svg{width:26px;height:26px;stroke-width:1.1}
+
 .step-ic svg{width:22px;height:22px;stroke-width:1.15;opacity:.7}
 .shop .top svg{width:20px;height:20px;stroke-width:1.35;opacity:.65}
 .c-row>svg{width:17px;height:17px;stroke-width:1.3;opacity:.7}
@@ -760,7 +705,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   .facts-in svg{width:20px;height:20px}
   .prow-b .head svg{width:20px;height:20px}
   .step-ic svg{width:20px;height:20px}
-  .band-ic svg{width:22px;height:22px}
+  
   .c-row>svg{width:16px;height:16px}
 }
 
@@ -828,7 +773,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   
   .policy-body h3{margin-top:16px}
   .policy-body p{line-height:1.58}
-  .h1,.h2,.h3,.band p{overflow-wrap:break-word;hyphens:manual;max-width:100%}
+  .h1,.h2,.h3{overflow-wrap:break-word;hyphens:manual;max-width:100%}
   .hero h1,.sec-head h2,.sec-head>div{max-width:100%;min-width:0}
   .plog>a{min-height:126px !important;padding:18px 12px !important}
   .plog>a:nth-child(1) img{max-height:48px !important}
@@ -862,55 +807,11 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .pride-list li::before{content:'';position:absolute;left:0;top:.62em;width:7px;height:7px;
   border-radius:50%;background:var(--wine);opacity:.65}
 
-/* ===== ФИЛОСОФИЯ ===== */
-.philo-sec{border-top:0}
-.philo{max-width:74ch}
 .philo .h2{max-width:24ch;margin-top:16px}
-.philo p{margin-top:16px;color:var(--muted);font-size:var(--s-body);line-height:1.66;max-width:68ch}
-.philo .philo-lead{margin-top:22px;color:var(--ink);line-height:1.5}
-.philo-slogan{margin-top:30px !important;font-family:'Libre Bodoni','Playfair Display',Georgia,serif;
-  font-size:var(--s-head);line-height:1.18;color:var(--wine) !important;letter-spacing:-.004em}
-@media (max-width:760px){
-  
-  
-  
-}
 
-/* ===== ФИЛОСОФИЯ: две колонки, без пустой правой половины ===== */
-.philo{display:grid;grid-template-columns:.92fr 1.08fr;gap:0 64px;align-items:start;max-width:none}
-.philo-head{position:sticky;top:96px}
 .philo-head .h2{margin-top:16px;max-width:20ch}
-.philo-text p{margin-top:0;color:var(--muted);font-size:var(--s-body);line-height:1.66;max-width:60ch}
-.philo-text p+p{margin-top:16px}
-.philo-text .philo-lead{color:var(--ink);line-height:1.5;max-width:54ch}
-.philo-slogan{grid-column:1/-1;margin-top:40px !important;padding-top:26px;border-top:1px solid var(--line-soft);
-  font-family:'Libre Bodoni','Playfair Display',Georgia,serif;font-size:var(--s-head);
-  line-height:1.14;color:var(--wine) !important;letter-spacing:-.004em;max-width:24ch}
-@media (max-width:1080px){
-  .philo{grid-template-columns:1fr;gap:0}
-  .philo-head{position:static}
-  .philo-text{margin-top:22px}
-  .philo-slogan{margin-top:30px !important;max-width:100%}
-}
 
-/* ===== ФИЛОСОФИЯ: две колонки (детерминированная сетка), слоган ниже ===== */
-.philo-sec .philo{display:grid !important;grid-template-columns:0.92fr 1.08fr !important;
-  column-gap:64px;row-gap:0;align-items:start;max-width:none !important;width:100%}
-.philo-sec .philo-head{grid-column:1;grid-row:1;position:sticky;top:96px}
-.philo-sec .philo-text{grid-column:2;grid-row:1;margin-top:0 !important}
 .philo-sec .philo-head .h2{margin-top:16px;max-width:20ch}
-.philo-sec .philo-lead{margin-top:22px;color:var(--ink);line-height:1.48;max-width:52ch}
-.philo-sec .philo-text p{margin-top:0;color:var(--muted);font-size:var(--s-body);line-height:1.66;max-width:58ch}
-.philo-sec .philo-text p+p{margin-top:18px}
-.philo-sec .philo-slogan{grid-column:1 / -1;grid-row:2;margin-top:44px !important;padding-top:26px;
-  border-top:1px solid var(--line-soft);font-family:'Libre Bodoni','Playfair Display',Georgia,serif;
-  font-size:var(--s-head);line-height:1.14;color:var(--wine) !important;letter-spacing:-.004em;max-width:26ch}
-@media (max-width:1080px){
-  .philo-sec .philo{grid-template-columns:1fr !important;column-gap:0}
-  .philo-sec .philo-head{grid-column:1;grid-row:1;position:static}
-  .philo-sec .philo-text{grid-column:1;grid-row:2;margin-top:22px !important}
-  .philo-sec .philo-slogan{grid-row:3;margin-top:30px !important;max-width:100%}
-}
 
 /* адрес: ссылка без подчёркивания, но с реакцией на наведение */
 .c-list dd a[data-i18n="c.addr.v"]{color:inherit;text-decoration:none;border-bottom:1px solid transparent;
@@ -941,8 +842,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .prow{align-items:stretch !important}
 .prow-img{aspect-ratio:auto !important;align-self:stretch !important;min-height:240px}
 .prow-img img{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;object-fit:cover !important;object-position:50% 50% !important}
-.philo-head,.philo-sec .philo-head{position:static !important;top:auto !important}
-.philo-sec .philo-slogan{margin-top:26px !important;padding-top:0 !important;border-top:0 !important}
+
 .about-media{align-self:stretch !important;height:100% !important}
 .about-media img{aspect-ratio:auto !important;height:100% !important;min-height:100% !important;object-fit:cover !important;object-position:50% 42% !important}
 .sec{padding:72px 0}
@@ -959,7 +859,7 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
 .prow .num{grid-row:1;grid-column:2;justify-self:end;align-self:start;pointer-events:none}
 @media (max-width:1080px){
   .prow .num{display:none !important}
-  .philo-sec .philo-text p,.philo-sec .philo-lead,.philo-text p,.philo-text .philo-lead{max-width:none !important}
+  
 }
 
 /* ===== плотность: about-фото не растягивает блок, карточки товаров равной высоты ===== */
@@ -976,8 +876,6 @@ p,li,dd,dt,span.txt,.ui{font-size:var(--s-body)}
   .prow-b p{display:block;min-height:calc(4 * 1.58em)}
   .prow h3{min-height:calc(2 * 1.14em)}
 }
-
-@media (max-width:760px){}
 
 @media (max-width:1080px){
   .prow-b{grid-template-columns:minmax(0,1fr) !important}
@@ -1075,6 +973,13 @@ html{-webkit-hyphens:manual;hyphens:manual}
   .philo-end{margin-top:30px;padding-bottom:22px}
   .philo-end p{max-width:100%}
 }
+
+/* ===== ФИЛОСОФИЯ: разделитель ровно посередине между фразой и следующим блоком ===== */
+#philosophy{padding-bottom:0}
+#philosophy .philo-end{margin:44px 0 0;padding-bottom:72px;border-bottom:1px solid var(--line-soft)}
+#philosophy+.sec{padding-top:61px}
+@media (max-width:1080px){#philosophy .philo-end{padding-bottom:60px}#philosophy+.sec{padding-top:51px}}
+@media (max-width:760px){#philosophy .philo-end{margin-top:30px;padding-bottom:46px}#philosophy+.sec{padding-top:39px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "DJIDALI", "url": "https://djidalirosehip.uz/", "logo": "https://djidalirosehip.uz/icon-512.png", "image": "https://djidalirosehip.uz/assets/og.jpg", "description": "Rosehip drinks, dried rosehip and candied chilon jida. Made in Uzbekistan.", "address": {"@type": "PostalAddress", "addressLocality": "Toshkent", "streetAddress": "Yakkato‘l ko‘chasi, 18", "addressCountry": "UZ"}, "telephone": "+998931118393", "email": "djidalirosehip@gmail.com", "sameAs": ["https://t.me/djidaliuz", "https://www.instagram.com/djidali.uz/"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "DJIDALI", "alternateName": ["DJIDALI Rosehip", "djidalirosehip.uz"], "url": "https://djidalirosehip.uz/"}</script>
